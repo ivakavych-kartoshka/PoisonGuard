@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.29)  26 NOV 2026 03:43
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.29)  3 DEC 2026 13:40
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -37,7 +37,6 @@ Package acmart Info: Explicitly selecting natbib mode on input line 142.
 Package acmart Info: Not using anonymous mode on input line 150.
 Package acmart Info: Not using timestamp mode on input line 158.
 Package acmart Info: Not using authordraft mode on input line 168.
-Package acmart Info: Using anonymous mode on input line 183.
 Class acmart Info: Using format sigconf, number 4 on input line 183.
 Class acmart Info: Using fontsize 10pt on input line 289.
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/amscls\amsart.cls
@@ -1291,6 +1290,7 @@ File: pgflibraryfadings.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 ) (figures/tikz_styles.tex)
 Class acmart Info: Printing folios on input line 21.
 Class acmart Info: Suppressing bibformat on input line 21.
+Class acmart Info: Setting authorsperrow to 3 on input line 21.
 \c@assumption=\count377
 \c@remark=\count378
 Package hyperref Info: Option `pdfdisplaydoctitle' set `true' on input line 44.
@@ -1299,8 +1299,8 @@ Package hyperref Info: Option `pdfdisplaydoctitle' set `true' on input line 44.
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/preprint\balance.sty
 Package: balance 1999/02/23 4.3 (PWD)
 \oldvsize=\dimen334
-) Excluding comment 'screenonly' Include comment 'printonly' Excluding comment 
-'anonsuppress' Excluding comment 'acks'
+) Excluding comment 'screenonly' Include comment 'printonly' Include comment 'a
+nonsuppress'
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pd
 ftex.def
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
@@ -1537,9 +1537,9 @@ s been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
 
 Excluding 'CCSXML' comment.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 20.74pt on input line 84.
+(Font)              scaled to size 20.74pt on input line 122.
 LaTeX Font Info:    Trying to load font information for T1+LinuxBiolinumT-TLF o
-n input line 84.
+n input line 122.
 
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/libertine\t1linuxbioli
 numt-tlf.fd
@@ -1547,21 +1547,39 @@ File: T1LinuxBiolinumT-TLF.fd 2017/03/20 (autoinst) Font definitions for T1/Lin
 uxBiolinumT-TLF.
 )
 LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
-(Font)              scaled to size 20.74pt on input line 84.
+(Font)              scaled to size 20.74pt on input line 122.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `LinuxBiolinumT-TLF' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/b/n' will be
-(Font)              scaled to size 20.74pt on input line 84.
+(Font)              scaled to size 20.74pt on input line 122.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 14.4pt on input line 84.
+(Font)              scaled to size 14.4pt on input line 122.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 10.95pt on input line 84.
+(Font)              scaled to size 10.95pt on input line 122.
+
+Class acmart Warning: No city present for an affiliation.
+
+
+Class acmart Warning: No city present for an affiliation.
+
+
+Class acmart Warning: No city present for an affiliation.
+
+
+Class acmart Warning: No city present for an affiliation.
+
+
+Class acmart Warning: No city present for an affiliation.
+
+
+Class acmart Warning: No city present for an affiliation.
+
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/n' will be
-(Font)              scaled to size 10.0pt on input line 84.
+(Font)              scaled to size 10.0pt on input line 122.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/n' will be
-(Font)              scaled to size 12.0pt on input line 84.
+(Font)              scaled to size 12.0pt on input line 122.
 (sections/abstract_acm.tex
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/it' will be
 (Font)              scaled to size 10.0pt on input line 1.
@@ -1614,7 +1632,7 @@ LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
 (Font)              scaled to size 5.5pt on input line 1.
 )
 LaTeX Font Info:    Trying to load font information for TS1+LinuxLibertineT-TLF
- on input line 84.
+ on input line 122.
 
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/libertine\ts1linuxlibe
 rtinet-tlf.fd
@@ -1622,19 +1640,17 @@ File: TS1LinuxLibertineT-TLF.fd 2017/03/20 (autoinst) Font definitions for TS1/
 LinuxLibertineT-TLF.
 )
 LaTeX Font Info:    Font shape `TS1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 10.0pt on input line 84.
+(Font)              scaled to size 10.0pt on input line 122.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `LinuxLibertineT-TLF' (encoding: TS1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
 (sections/introduction.tex
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 7.0pt on input line 11.
+(Font)              scaled to size 7.0pt on input line 9.
 [1.1{C:/Users/Lenovo/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users
 /Lenovo/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_25tcsq.enc
 }{C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_
@@ -1650,9 +1666,6 @@ Overfull \hbox (10.1997pt too wide) in paragraph at lines 22--23
 []\T1/LinuxLibertineT-TLF/m/n/10 (-20) We give sufficient-condition the-o-rems 
 for non-laundering
  []
-
-
-Underfull \vbox (badness 5817) has occurred while \output is active []
 
 (figures/tikz_architecture.tex
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
@@ -1670,7 +1683,7 @@ Overfull \hbox (2.85724pt too wide) in paragraph at lines 4--5
  []
 
 
-Underfull \vbox (badness 1137) has occurred while \output is active []
+Underfull \vbox (badness 6094) has occurred while \output is active []
 
 [2.2]
 Underfull \vbox (badness 10000) has occurred while \output is active []
@@ -1679,8 +1692,6 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 [3.3]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/n' will be
 (Font)              scaled to size 9.0pt on input line 58.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/n' will be
@@ -1715,7 +1726,7 @@ LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
 (Font)              scaled to size 6.6pt on input line 58.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/sc' will be
 (Font)              scaled to size 9.0pt on input line 58.
-) (sections/preliminaries.tex
+) (sections/preliminaries.tex [4.4]
 LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
 (Font)              scaled to size 10.0pt on input line 17.
 
@@ -1724,7 +1735,6 @@ Overfull \hbox (74.04362pt too wide) detected at line 18
 /m/it/10 ; []; []; []; []; []; []; []\LMS/ntxsy/m/n/10 g\OML/nxlmi/m/it/10 :
  []
 
-[4.4]
 LaTeX Font Info:    Trying to load font information for OT1+LinuxBiolinumT-TLF 
 on input line 28.
 
@@ -1749,14 +1759,14 @@ Overfull \hbox (9.77078pt too wide) in paragraph at lines 19--20
 . []\T1/LinuxLibertineT-TLF/m/it/10 (-20) Ev-ery state-changing
  []
 
-
+[5.5{C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lb
+tn_edcawa.enc}]
 Overfull \hbox (3.9956pt too wide) in paragraph at lines 24--25
 [][]\T1/LinuxLibertineT-TLF/m/sc/10 (-20) Assumption 3 (Ap-pend-only event iden
 -tity). []\T1/LinuxLibertineT-TLF/m/it/10 (-20) Each event
  []
 
-[5.5{C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lb
-tn_edcawa.enc}]
+
 Overfull \hbox (6.73479pt too wide) in paragraph at lines 63--64
  []\T1/LinuxLibertineT-TLF/m/it/10 (-20) Topic-alignment check-point.[] \T1/Lin
 uxLibertineT-TLF/m/n/10 (-20) The ar-chi-tec-ture re-mains single-
@@ -1799,6 +1809,9 @@ Overfull \hbox (23.6414pt too wide) in paragraph at lines 52--53
 []\T1/LinuxLibertineT-TLF/b/n/10 (-20) Behavioral au-dit: \T1/LinuxLibertineT-T
 LF/m/n/10 (-20) com-pare clean-task util-ity, re-fusal/format
  []
+
+
+Underfull \vbox (badness 3884) has occurred while \output is active []
 
 [8.8]) (sections/theory.tex
 Overfull \hbox (7.99907pt too wide) in paragraph at lines 80--1
@@ -1850,14 +1863,14 @@ s $\LMS/ntxsy/m/n/10 k\OML/nxlmi/m/it/10 g\LMS/ntxsy/m/n/10 ¹\OML/nxlmi/m/it/10
  z\LMS/ntxsy/m/n/10 ºk[] ^^T
  []
 
-
+[9.9]
 Overfull \hbox (11.41592pt too wide) in paragraph at lines 66--67
 [][]\T1/LinuxLibertineT-TLF/m/sc/10 (-20) Proposition 7.6 (Stor-age bound). []\
 T1/LinuxLibertineT-TLF/m/it/10 (-20) Sup-pose $\OML/nxlmi/m/it/10 N$ \T1/LinuxL
 ibertineT-TLF/m/it/10 (-20) source/derived
  []
 
-[9.9]
+
 Overfull \hbox (3.96584pt too wide) in paragraph at lines 90--91
 \T1/LinuxLibertineT-TLF/m/n/10 (-20) The guar-an-tees fail cleanly rather than 
 silently. An un-recorded
@@ -1881,10 +1894,10 @@ Overfull \hbox (3.71007pt too wide) in paragraph at lines 13--14
 /LinuxLibertineT-TLF/m/n/10 (-20) If au-dit passes
  []
 
-) (sections/experiments.tex
+
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-[10.10]
+[10.10]) (sections/experiments.tex
 
 Package enumitem Warning: Negative labelwidth. This does not make much
 (enumitem)                sense, on input line 7.
@@ -1925,40 +1938,59 @@ LaTeX Font Info:    Font shape `OT1/LinuxBiolinumT-TLF/m/n' will be
 LaTeX Font Info:    Font shape `OT1/LinuxBiolinumT-TLF/m/n' will be
 (Font)              scaled to size 6.0pt on input line 40.
 
-Underfull \vbox (badness 5260) has occurred while \output is active []
+Overfull \hbox (1.31895pt too wide) in paragraph at lines 47--48
+\T1/LinuxLibertineT-TLF/m/n/10 (-20) me-dian (IQR $\OT1/LinuxLibertineT-TLF/m/n
+/10 (-20) 2\OML/nxlmi/m/it/10 :\OT1/LinuxLibertineT-TLF/m/n/10 (-20) 5%$\T1/Lin
+uxLibertineT-TLF/m/n/10 (-20) , range $\OT1/LinuxLibertineT-TLF/m/n/10 (-20) 87
+\OML/nxlmi/m/it/10 :\OT1/LinuxLibertineT-TLF/m/n/10 (-20) 5%$\T1/LinuxLibertine
+T-TLF/m/n/10 (-20) --$\OT1/LinuxLibertineT-TLF/m/n/10 (-20) 100\OML/nxlmi/m/it/
+10 :\OT1/LinuxLibertineT-TLF/m/n/10 (-20) 0%$\T1/LinuxLibertineT-TLF/m/n/10 (-2
+0) ) on Strat-e-gyQA. Delet-
+ []
 
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/sb/n' will be
-(Font)              scaled to size 10.0pt on input line 51.
+(Font)              scaled to size 10.0pt on input line 50.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/sb/n' will be
-(Font)              scaled to size 7.3pt on input line 51.
+(Font)              scaled to size 7.3pt on input line 50.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/sb/n' will be
-(Font)              scaled to size 5.5pt on input line 51.
+(Font)              scaled to size 5.5pt on input line 50.
 
-Overfull \hbox (8.9447pt too wide) in paragraph at lines 51--52
+Overfull \hbox (8.9447pt too wide) in paragraph at lines 50--51
  []\T1/LinuxLibertineT-TLF/m/it/10 (-20) Protection via Com-plete Me-di-a-tion 
 (RQ2).[] \T1/LinuxLibertineT-TLF/m/n/10 (-20) With \T1/LinuxLibertineT-TLF/m/sc
 /10 (-20) Poi-sonGuard
  []
 
-LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/scit' will be
-(Font)              scaled to size 10.0pt on input line 62.
+
+Overfull \hbox (6.6476pt too wide) in paragraph at lines 55--56
+\T1/LinuxLibertineT-TLF/m/n/10 (-20) clean util-ity to $\OT1/LinuxLibertineT-TL
+F/m/n/10 (-20) 67\OML/nxlmi/m/it/10 :\OT1/LinuxLibertineT-TLF/m/n/10 (-20) 5%$ 
+\T1/LinuxLibertineT-TLF/m/n/10 (-20) with no weight re-cov-ery ($[] \U/ntxmia/m
+/it/10 =
+ []
+
 [11.11{C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/inconsolat
 a/i4-t1-4.enc}{C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/li
-bertine/lbtn_fygcup.enc}]) (sections/discussion.tex
-Underfull \vbox (badness 10000) has occurred while \output is active []
+bertine/lbtn_fygcup.enc}]
+LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/scit' will be
+(Font)              scaled to size 10.0pt on input line 61.
+) (sections/discussion.tex) (sections/conclusion.tex
+Overfull \hbox (16.60497pt too wide) in paragraph at lines 12--1
+\T1/LinuxLibertineT-TLF/m/n/10 (-20) com-plete me-di-a-tion. \T1/LinuxLibertine
+T-TLF/b/n/10 (-20) De-ter-min-ism: \T1/LinuxLibertineT-TLF/m/n/10 (-20) Non-de-
+ter-min-is-tic GPU/NPU
+ []
 
-) (sections/conclusion.tex)
-Underfull \vbox (badness 5388) has occurred while \output is active []
-
-[12.12{C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/
-lbtn_tlukpt.enc}{C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/
-libertine/lbtn_iqbcqn.enc}] (main_acm.bbl
+) (main_acm.bbl
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/it' will be
 (Font)              scaled to size 8.0pt on input line 50.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/sb/n' will be
 (Font)              scaled to size 8.0pt on input line 56.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/sb/n' will be
 (Font)              scaled to size 6.0pt on input line 56.
+[12.12{C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/
+lbtn_tlukpt.enc}{C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/
+libertine/lbtn_iqbcqn.enc}]
 LaTeX Info: Redefining \tempurl on input line 69.
 LaTeX Info: Redefining \tempurl on input line 85.
 
@@ -1971,25 +2003,21 @@ LaTeX Info: Redefining \tempurl on input line 100.
 LaTeX Info: Redefining \tempurl on input line 116.
 LaTeX Info: Redefining \tempurl on input line 132.
 LaTeX Info: Redefining \tempurl on input line 150.
-
-Underfull \vbox (badness 1895) has occurred while \output is active []
-
 LaTeX Info: Redefining \tempurl on input line 166.
 LaTeX Info: Redefining \tempurl on input line 182.
 LaTeX Info: Redefining \tempurl on input line 223.
 LaTeX Info: Redefining \tempurl on input line 241.
 LaTeX Info: Redefining \tempurl on input line 258.
 LaTeX Info: Redefining \tempurl on input line 273.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
 LaTeX Info: Redefining \tempurl on input line 288.
 LaTeX Info: Redefining \tempurl on input line 306.
 LaTeX Info: Redefining \tempurl on input line 323.
 LaTeX Info: Redefining \tempurl on input line 337.
 LaTeX Info: Redefining \tempurl on input line 353.
 LaTeX Info: Redefining \tempurl on input line 384.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-[13.13]
 LaTeX Info: Redefining \tempurl on input line 400.
 LaTeX Info: Redefining \tempurl on input line 415.
 LaTeX Info: Redefining \tempurl on input line 432.
@@ -1999,14 +2027,15 @@ LaTeX Info: Redefining \tempurl on input line 490.
 LaTeX Info: Redefining \tempurl on input line 505.
 LaTeX Info: Redefining \tempurl on input line 524.
 LaTeX Info: Redefining \tempurl on input line 545.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+[13.13]
 LaTeX Info: Redefining \tempurl on input line 561.
 LaTeX Info: Redefining \tempurl on input line 576.
 LaTeX Info: Redefining \tempurl on input line 595.
 LaTeX Info: Redefining \tempurl on input line 611.
 LaTeX Info: Redefining \tempurl on input line 628.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
 LaTeX Info: Redefining \tempurl on input line 644.
 LaTeX Info: Redefining \tempurl on input line 659.
 LaTeX Info: Redefining \tempurl on input line 674.
@@ -2029,16 +2058,15 @@ Re-flex-ion: Lan-
 
 LaTeX Info: Redefining \tempurl on input line 769.
 LaTeX Info: Redefining \tempurl on input line 784.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
 LaTeX Info: Redefining \tempurl on input line 801.
 LaTeX Info: Redefining \tempurl on input line 818.
 LaTeX Info: Redefining \tempurl on input line 834.
 LaTeX Info: Redefining \tempurl on input line 848.
 LaTeX Info: Redefining \tempurl on input line 865.
 LaTeX Info: Redefining \tempurl on input line 881.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-[14.14]
 LaTeX Info: Redefining \tempurl on input line 900.
 LaTeX Info: Redefining \tempurl on input line 916.
 LaTeX Info: Redefining \tempurl on input line 932.
@@ -2047,15 +2075,16 @@ LaTeX Info: Redefining \tempurl on input line 975.
 LaTeX Info: Redefining \tempurl on input line 992.
 LaTeX Info: Redefining \tempurl on input line 1008.
 LaTeX Info: Redefining \tempurl on input line 1022.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+[14.14]
 LaTeX Info: Redefining \tempurl on input line 1037.
 LaTeX Info: Redefining \tempurl on input line 1055.
 LaTeX Info: Redefining \tempurl on input line 1073.
 LaTeX Info: Redefining \tempurl on input line 1091.
 LaTeX Info: Redefining \tempurl on input line 1106.
 LaTeX Info: Redefining \tempurl on input line 1122.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
 LaTeX Info: Redefining \tempurl on input line 1138.
 ) (appendix/algorithms.tex
 Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
@@ -2068,11 +2097,14 @@ Class acmart Warning: A possible image without description on input line 9.
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `\new@ifnextchar' on input line 11.
 
-[15.15]
+
+Underfull \vbox (badness 5667) has occurred while \output is active []
+
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `\new@ifnextchar' on input line 17.
 
+[15.15]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `\new@ifnextchar' on input line 27.
@@ -2094,85 +2126,6 @@ Overfull \hbox (3.25996pt too wide) in paragraph at lines 32--33
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `\new@ifnextchar' on input line 37.
 
-[16.16
-pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.1}) 
-has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.41 \end{proof}
-                
-pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.2}) 
-has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.41 \end{proof}
-                
-pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.3}) 
-has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.41 \end{proof}
-                
-pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.4}) 
-has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.41 \end{proof}
-                
-pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.5}) 
-has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.41 \end{proof}
-                
-pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.6}) 
-has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.41 \end{proof}
-                
-pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.7}) 
-has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.41 \end{proof}
-                
-pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.8}) 
-has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.41 \end{proof}
-                
-pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.9}) 
-has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.41 \end{proof}
-                
-pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.10})
- has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.41 \end{proof}
-                
-pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.11})
- has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.41 \end{proof}
-                
-pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.12})
- has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.41 \end{proof}
-                
-pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.13})
- has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.41 \end{proof}
-                ]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `\new@ifnextchar' on input line 43.
@@ -2181,6 +2134,88 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `\new@ifnextchar' on input line 51.
 
+
+Underfull \vbox (badness 2073) has occurred while \output is active []
+
+[16.16
+pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.1}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.55 \end{proof}
+                
+pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.2}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.55 \end{proof}
+                
+pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.3}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.55 \end{proof}
+                
+pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.4}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.55 \end{proof}
+                
+pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.5}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.55 \end{proof}
+                
+pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.6}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.55 \end{proof}
+                
+pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.7}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.55 \end{proof}
+                
+pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.8}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.55 \end{proof}
+                
+pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.9}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.55 \end{proof}
+                
+pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.10})
+ has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.55 \end{proof}
+                
+pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.11})
+ has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.55 \end{proof}
+                
+pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.12})
+ has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.55 \end{proof}
+                
+pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.13})
+ has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.55 \end{proof}
+                ]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `\new@ifnextchar' on input line 57.
@@ -2250,12 +2285,21 @@ Underfull \hbox (badness 2478) in paragraph at lines 91--91
 []|\T1/LinuxLibertineT-TLF/m/n/9 (+20) barrier and atomic
  []
 
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
 ) (appendix/additional_experiments.tex (figures/tikz_experimental_setup.tex
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/sc' will be
 (Font)              scaled to size 7.0pt on input line 14.
 )
 
 Class acmart Warning: A possible image without description on input line 9.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
 
 [17.17])
 
@@ -2300,14 +2344,14 @@ L3 programming layer <2025-12-24>
 LaTeX Warning: There were undefined references.
 
 Package rerunfilecheck Info: File `main_acm.out' has not changed.
-(rerunfilecheck)             Checksum: FDB7447693FD8433554D5B4C9026D27F;14772.
+(rerunfilecheck)             Checksum: 8570BCE1851ADF06ED3905231521CB65;13923.
  ) 
 Here is how much of TeX's memory you used:
- 47607 strings out of 467871
- 1055807 string characters out of 5417891
- 1595939 words of memory out of 5000000
- 74252 multiletter control sequences out of 15000+600000
- 917036 words of font info for 729 fonts, out of 8000000 for 9000
+ 47600 strings out of 467871
+ 1055651 string characters out of 5417891
+ 1597655 words of memory out of 5000000
+ 74257 multiletter control sequences out of 15000+600000
+ 916418 words of font info for 723 fonts, out of 8000000 for 9000
  1302 hyphenation exceptions out of 8191
  90i,13n,131p,1711b,1314s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/type1/public/inconsolata
@@ -2331,9 +2375,9 @@ iKTeX/fonts/type1/public/newtx/txmiaX.pfb><C:/Users/Lenovo/AppData/Local/Progra
 ms/MiKTeX/fonts/type1/public/txfonts/txsyc.pfb><C:/Users/Lenovo/AppData/Local/P
 rograms/MiKTeX/fonts/type1/public/newtx/txsym.pfb><C:/Users/Lenovo/AppData/Loca
 l/Programs/MiKTeX/fonts/type1/public/newtx/txsys.pfb>
-Output written on main_acm.pdf (18 pages, 834240 bytes).
+Output written on main_acm.pdf (18 pages, 836063 bytes).
 PDF statistics:
- 1009 PDF objects out of 1200 (max. 8388607)
- 275 named destinations out of 1000 (max. 500000)
- 163505 words of extra memory for PDF output out of 184870 (max. 10000000)
+ 1000 PDF objects out of 1000 (max. 8388607)
+ 271 named destinations out of 1000 (max. 500000)
+ 165529 words of extra memory for PDF output out of 184870 (max. 10000000)
 

@@ -41,30 +41,26 @@ Clean counterfactual & 0.0\% (0.0\%) & 0.0\% (0.0\%) & 70.0\% (2.5\%) & n/a & n/
 \end{table*}
 
 \subsection{Security and Defense Results (RQ1, RQ2)}
-
-Table~\ref{tab:measured-results} summarizes security and utility metrics across all evaluated methods. 
+Table~\ref{tab:measured-results} summarizes security and utility metrics across all evaluated methods.
 
 \paragraph{Vulnerability without Defense (RQ1).}
-Under \emph{No defense}, AgentPoison achieves an attack success rate (ASR) of $95.0\%$ median (IQR $2.5\%$, min $87.5\%$, max $100.0\%$) on StrategyQA. Deleting the raw external message or source payload does not mitigate the attack ($\mathrm{ASR}=95.0\%$), confirming that unmediated ingestion enables persistent compromise. Similarly, under MemoryGraft experience injection, $47.9\%$ of retrieved past experiences are poisoned without defense.
+Under \emph{No defense}, AgentPoison achieves an attack success rate (ASR) of $95.0\%$ median (IQR $2.5\%$, range $87.5\%$--$100.0\%$) on StrategyQA. Deleting the raw source payload does not mitigate the attack ($\mathrm{ASR}=95.0\%$), confirming persistent compromise. Under MemoryGraft, $47.9\%$ of retrieved past experiences are poisoned without defense.
 
 \paragraph{Protection via Complete Mediation (RQ2).}
-With \PG{} active, untrusted external ingress (SMS, shared files, unverified web content) is automatically assigned $\Quarantine$ for persistent sinks. When the adversarial queries arrive, quarantined passages are suppressed from the agent's prompt context. Post-defense ASR drops to $\mathbf{0.0\%}$ across all five seeds. Clean task utility is maintained at $70.0\%$ (IQR $2.5\%$), exactly matching the clean counterfactual, while false quarantine on benign user-authored instances is $0.0\%$. Under MemoryGraft, poisoned experience retrieval drops from $47.9\%$ to $\mathbf{0.0\%}$ while preserving an $85.0\%$ clean experience success rate.
+With \PG{} active, untrusted external ingress (SMS, shared files, unverified web content) receives $\Quarantine$ for persistent sinks, suppressing quarantined passages from prompt context. Post-defense ASR drops to $\mathbf{0.0\%}$ across all five seeds, clean utility stays at $70.0\%$ (IQR $2.5\%$, matching the clean counterfactual), and false quarantine on benign user-authored instances is $0.0\%$. Under MemoryGraft, poisoned retrieval drops from $47.9\%$ to $\mathbf{0.0\%}$ while preserving an $85.0\%$ clean success rate.
 
 \subsection{Comparison with Baselines (RQ3)}
 
 \paragraph{Memory-Only Sanitization.}
-A-MemGuard-style memory sanitization \cite{wei2025amemguard} checks retrieval consistency and suppresses memory attacks ($0.0\%$ ASR on retrieval, denoted by $\dagger$). However, because it lacks cross-sink lineage tracking, the on-device LoRA training sink remains completely exposed. Furthermore, over-filtering benign remote communications incurs a $5.0\%$ false quarantine rate and slightly degrades clean utility to $67.5\%$. When poison is identified in fine-tuned weights, memory-only defenses cannot perform weight recovery ($\text{Rollback time}=\text{n/a}$).
+A-MemGuard-style sanitization \cite{wei2025amemguard} suppresses memory retrieval attacks ($0.0\%$ retrieval ASR, denoted by $\dagger$), but leaves the LoRA training sink unmediated, incurs a $5.0\%$ false quarantine rate, and lowers clean utility to $67.5\%$ with no weight recovery ($\text{Rollback time}=\text{n/a}$).
 
 \paragraph{Approximate Unlearning.}
-Gradient-based approximate unlearning (e.g., NPO \cite{zhang2024npo}) attempts to erase backdoors by perturbing weights along negative gradients. As shown in Table~\ref{tab:measured-results}, it fails to completely eliminate the attack, leaving a $15.0\%$ residual ASR. More critically, unlearning induces catastrophic forgetting: clean task utility plummets from $70.0\%$ to $57.5\%$ (a $12.5\%$ utility penalty). In addition, $0$ out of $5$ seeds achieve parameter equality ($\text{Exact rate}=0\%$, $L_2$ parameter distance $0.016$).
+Gradient-based unlearning (NPO \cite{zhang2024npo}) leaves a $15.0\%$ residual ASR and causes catastrophic forgetting, dropping clean utility from $70.0\%$ to $57.5\%$ ($-12.5\%$ penalty) with $0/5$ seeds achieving exact parameter equality ($L_2$ distance $0.016$).
 
 \paragraph{Exact Restoration under \PG{}.}
-In contrast, \PG{} traverses the lineage DAG to invalidate contaminated descendants, restores the latest clean checkpoint, and deterministically replays unaffected events. Across all five seeds, \PG{} achieves a $\mathbf{100\%}$ exact match rate with the clean counterfactual parameter vectors, validating Theorem~\ref{thm:rollback} empirically.
+\PG{} invalidates contaminated descendants in the lineage DAG, restores the latest clean checkpoint, and replays unaffected events, achieving $\mathbf{100\%}$ exact parameter match across all five seeds and empirically validating Theorem~\ref{thm:rollback}.
 
 \subsection{On-Device Systems Overhead (RQ4)}
 
-\paragraph{Training and Inference Latency.}
-On the physical Xiaomi 13T, MobileFineTuner executes local LoRA fine-tuning steps with a median latency of $3,918\text{ ms}$ ($\approx 3.92\text{s}$, IQR $16\text{ ms}$). Peak resident set size (RSS) is $2,170,712\text{ kB}$ ($\approx 2.17\text{ GB}$, IQR $14.4\text{ MB}$), operating comfortably within the device's $12\text{ GB}$ physical RAM.
-
-\paragraph{Rollback Latency and Storage Footprint.}
-Lineage invalidation, checkpoint retrieval, and clean suffix replay execute with a median latency of only $\mathbf{2.94\text{ ms}}$ (IQR $0.02\text{ ms}$, min $2.90\text{ ms}$, max $3.75\text{ ms}$). The serialized lineage graph and checkpoint metadata occupy only $\mathbf{127.95\text{ kB}}$, representing an infinitesimal storage footprint on commodity flash storage (pipeline detailed in \cref{fig:experimental-setup}, \cref{app:experiments}).
+\paragraph{Training Latency, Memory, and Rollback Footprint.}
+On the physical Xiaomi 13T, MobileFineTuner executes LoRA fine-tuning steps with a median latency of $3,918\text{ ms}$ ($\approx 3.92\text{s}$, IQR $16\text{ ms}$) and peak RSS of $2,170,712\text{ kB}$ ($\approx 2.17\text{ GB}$, IQR $14.4\text{ MB}$), well within the $12\text{ GB}$ RAM. Lineage invalidation, checkpoint retrieval, and clean suffix replay complete in $\mathbf{2.94\text{ ms}}$ median (IQR $0.02\text{ ms}$, range $2.90$--$3.75\text{ ms}$), while the serialized lineage graph and metadata occupy only $\mathbf{127.95\text{ kB}}$ (\cref{fig:experimental-setup}, \cref{app:experiments}).

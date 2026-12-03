@@ -1,16 +1,15 @@
 \section{Discussion and Limitations}
 \label{sec:discussion}
 
-\subsection{Causal Lineage versus Content Detection}
-Logging content at ingestion is insufficient if selectors strip provenance when assembling training text. In \PG{}, the training window itself is a lineage vertex retaining source closures, ensuring derived weights cannot obscure their origin. Furthermore, quarantine and rollback serve complementary roles: quarantine limits exposure before anomalies are detected, whereas lineage rollback provides deterministic remediation after new evidence appears. Crucially, payload deletion, memory suppression, and weight rollback are distinct operations; removing a raw message satisfies neither memory isolation nor parameter remediation.
+\paragraph{Causal Lineage versus Content Detection.}
+Logging content at ingestion fails if selectors strip provenance when assembling training text. In \PG{}, each training window is a lineage vertex retaining source closures so derived weights cannot obscure origin. Quarantine limits pre-detection exposure, whereas lineage rollback provides deterministic remediation; raw deletion, memory suppression, and weight rollback remain distinct.
 
-\subsection{Deployment, Storage, and Migration}
-Vendor base-model updates create new lineage roots, requiring clean personalization to be replayed or versioned separately. The lineage service minimizes sensitive metadata, pseudonymizes sender identities, and encrypts payload references. While federated learning addresses multi-client server aggregation, \PG{} addresses the single-device boundary where heterogeneous content streams converge on local weights.
+\paragraph{Deployment and Migration.}
+Vendor base-model updates create new lineage roots, requiring clean replay or separate versioning. The lineage service minimizes metadata, pseudonymizes sender IDs, and encrypts payload references at the device boundary.
 
-\subsection{Limitations and Adversarial Boundaries}
+\paragraph{Limitations and Adversarial Boundaries.}
 \label{sec:limitations}
-Several practical boundaries constrain our guarantees:
-\paragraph{TCB Boundaries.} A compromised Android kernel, privileged daemon, or native runtime breaks complete mediation.
-\paragraph{Determinism Constraints.} Proprietary GPU/NPU kernels with nondeterministic floating-point reductions, or privacy policies requiring payload destruction, prevent bit-level parameter reconstruction. In such cases, \PG{} gracefully downgrades to historical checkpoint reset.
-\paragraph{Adaptive Human Engineering.} Provenance verifies channels and authorship, but not human intent. An attacker inducing a user to retype or confirm a trigger bypasses untrusted-origin denial.
-\paragraph{Auditor Incompleteness.} Pre-promotion audits probabilistic risk, whereas lineage provides deterministic cleanup once backdoors are uncovered.
+\textbf{TCB Boundaries:} A compromised Android kernel or native runtime breaks complete mediation.
+\textbf{Determinism:} Nondeterministic GPU/NPU reductions or mandatory payload destruction prevent bit-exact reconstruction, falling back to historical checkpoint reset.
+\textbf{Human Engineering:} Provenance verifies channels, not intent; user-retyped triggers bypass untrusted-origin denial.
+\textbf{Auditor Incompleteness:} Pre-promotion audits probabilistic risk, whereas lineage enables deterministic cleanup post-discovery.

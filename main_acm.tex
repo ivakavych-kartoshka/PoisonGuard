@@ -1,4 +1,4 @@
-\documentclass[sigconf,10pt,anonymous]{acmart}
+\documentclass[sigconf,10pt]{acmart}
 
 \usepackage{microtype}
 \usepackage{booktabs,multirow,tabularx,array}
@@ -18,7 +18,7 @@
 \input{figures/tikz_styles}
 
 % ACM Conference Metadata
-\settopmatter{printfolios=true,printacmref=false}
+\settopmatter{printfolios=true,printacmref=false,authorsperrow=3}
 \renewcommand\footnotetextcopyrightpermission[1]{}
 \pagestyle{plain}
 
@@ -45,11 +45,49 @@
 
 \title[PoisonGuard: Provenance Selection and Lineage Rollback for On-Device SLMs]{PoisonGuard: Provenance-Carried Data Selection and Lineage Rollback for Poison-Resilient On-Device SLM Personalization}
 
-\author{Anonymous Author(s)}
-\affiliation{
-  \institution{Institution Withheld for Double-Blind Review}
+\author{Son Ha}
+\email{ha.son@rmit.edu.vn}
+\affiliation{%
+  \institution{RMIT University}
   \country{}
 }
+
+\author{Kha Vy Pham}
+\email{vypkce182254@fpt.edu.vn}
+\affiliation{%
+  \institution{FPT University}
+  \country{}
+}
+
+\author{Nguyen Tien Thuan}
+\email{thuanntce181024@fpt.edu.vn}
+\affiliation{%
+  \institution{FPT University}
+  \country{}
+}
+
+\author{Chi Thanh Pham}
+\email{thanh.pham@rmit.edu.vn}
+\affiliation{%
+  \institution{RMIT University}
+  \country{}
+}
+
+\author{Phat T. Tran-Truong}
+\email{phatttt@hcmut.edu.vn}
+\affiliation{%
+  \institution{Ho Chi Minh City University of Technology (HCMUT), Vietnam National University Ho Chi Minh City}
+  \country{}
+}
+
+\author{Xuan-Bach Le}
+\email{lexuanbach@hcmut.edu.vn}
+\affiliation{%
+  \institution{Ho Chi Minh City University of Technology}
+  \country{}
+}
+
+\renewcommand{\shortauthors}{Ha et al.}
 
 \begin{abstract}
 \input{sections/abstract_acm}
@@ -99,11 +137,14 @@
 \input{sections/conclusion}
 
 % Acknowledgments / Ethics statement
-\section*{Ethics and Human Subjects}
+\paragraph{Ethics and Human Subjects.}
 This work evaluates public benchmark datasets (AESLC, PersonaChat, LaMP-4, SMS Spam Collection) under their respective licenses without collecting new private human data. On-device experiments run in controlled laboratory environments without exposing real users to malicious payloads.
 
-\section*{Use of Large Language Models}
+\paragraph{Use of Large Language Models.}
 In accordance with ACM policy, large language models were employed solely for grammar editing, proofreading, and code formatting; all research questions, threat models, architectures, mathematical proofs, and core implementations were conceived and developed by the authors.
+
+\paragraph{Acknowledgments.}
+We acknowledge the support of time and facilities from Ho Chi Minh City University of Technology (HCMUT), VNU-HCM for this study.
 
 % References (Do not count toward 12-page limit)
 \bibliographystyle{ACM-Reference-Format}
