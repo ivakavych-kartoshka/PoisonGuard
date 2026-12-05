@@ -11,66 +11,64 @@
 \subsection{Proof of \cref{lem:closure}}
 
 \begin{proof}
-Order registered transitions by their commit index. The base case is an object directly computed from $e$. By \cref{ass:lineage}, the commit adds edge $e\rightarrow v$, so the path exists. For the induction step, suppose every input object $u$ affected by an earlier event $e$ contains a path $e\leadsto u$. If a later transition computes $v$ from such a $u$, sound lineage adds $u\rightarrow v$. Concatenating the induction path with that edge gives $e\leadsto v$. Immutable object identity prevents a transition from replacing $u$'s committed parents without creating a new object. Every finite registered derivation therefore preserves reachability.
+Order registered transitions by commit index. In the base case, $v$ is computed directly from $e$, so \cref{ass:lineage} adds the edge $e\rightarrow v$. For the inductive step, assume every input $u$ affected by $e$ satisfies $e\leadsto u$. When a subsequent transition computes $v$ from $u$, sound lineage adds $u\rightarrow v$, giving $e\leadsto v$ by transitivity. Because object identity is immutable (\cref{ass:identity}), no transition can alter $u$'s committed parents without producing a new object, so reachability holds across any finite sequence of registered transitions.
 \end{proof}
 
 \subsection{Proof of \cref{thm:nonlaundering}}
 
 \begin{proof}
-Assume for contradiction that a checkpoint $c$ influenced by denied event $e$ is promoted without a valid declassification. By \cref{lem:closure}, $e\leadsto c$. The path crosses a training-example or window admission because complete mediation requires every trainer input to be selected by $\pi_{\mathsf{train}}$. Policy monotonicity prevents any descendant of $e$ from becoming train-admissible without a declassification vertex, while the premise excludes such a vertex. Hence the window cannot be valid and promotion must reject it, contradicting the assumption.
+Suppose for contradiction that a checkpoint $c$ influenced by a denied event $e$ is promoted without a valid declassification vertex. By \cref{lem:closure}, $e\leadsto c$. Because complete mediation (\cref{ass:mediation}) routes all trainer inputs through $\pi_{\mathsf{train}}$, the path must cross a training-example or window admission step. Under policy monotonicity (\cref{ass:monotonicity}), no descendant of $e$ can become train-admissible without a declassification vertex; thus the window fails the lineage audit and promotion rejects $c$, a contradiction.
 
-For late revocation, sound lineage again gives $e\leadsto c$ for every influenced checkpoint. Descendant invalidation therefore includes $c$. The rollback procedure chooses a recovery frontier whose ancestry is disjoint from the invalidated closure and never activates an invalid checkpoint. Thus an influenced checkpoint cannot remain on the recovered active branch.
+For post-admission revocation, sound lineage ensures $e\leadsto c$ for every influenced checkpoint, placing all such checkpoints in $\operatorname{Desc}_{\Graph}(e)$. Because rollback selects a recovery frontier whose ancestry is disjoint from $\operatorname{Desc}_{\Graph}(e)$ and never activates invalidated nodes, no influenced checkpoint can remain on the recovered active branch.
 \end{proof}
 
-\paragraph{Dependencies and limitation.} The proof uses no statistical property of the content or audit. It fails if the trainer reads an unregistered cache, if the graph omits a parent, or if a privileged actor silently relabels a descendant.
+\paragraph{Dependencies and limitation.} This result does not rely on statistical content detection, but fails if the trainer reads an unregistered cache, an edge is omitted, or a privileged component silently relabels a descendant.
 
 \subsection{Proof of \cref{thm:rollback}}
 
 \begin{proof}
-Let the original event order after $c_j$ be $(e_{j+1},\ldots,e_t)$ and let $E'$ be the subsequence retained by remediation. Consider the counterfactual execution initialized at $c_j$ and applying $E'$ under recorded versions and randomness. PoisonGuard initializes the same checkpoint and applies the same ordered sequence with the same transition parameters. We prove equality by induction over $E'$.
-
-Before the first event, states are equal by checkpoint restoration and hash verification. Suppose the recovered and counterfactual states are equal before event $e_i\in E'$. By \cref{ass:determinism}, the same $F_{v_i}$, randomness record $\rho_i$, and input event map equal states to equal next states. The states remain equal. Induction yields equality after the final event. Sound lineage ensures that excluded descendants are not hidden inputs to retained derived objects; if a derived object depends on a revoked item it is itself in the invalidated closure and must be recomputed or excluded. Therefore both memory and adapter outputs match the counterfactual execution.
+Let $(e_{j+1},\ldots,e_t)$ be the original logical sequence after $c_j$, and let $E'$ be the admissible subsequence retained after removing $\operatorname{Desc}_{\Graph}(R)$. We compare the recovered execution against the counterfactual execution initialized at $c_j$ over $E'$ by induction. Before the first event, both states match by checkpoint restoration and hash verification. Assuming equality prior to $e_i\in E'$, deterministic execution (\cref{ass:determinism}) under identical version records $v_i$, randomness $\rho_i$, and event $e_i$ produces identical next states. Sound lineage guarantees that excluded descendants are not hidden inputs to retained records (any derived object depending on $R$ lies in $\operatorname{Desc}_{\Graph}(R)$ and is recomputed or excluded). Hence both memory and adapter states match the counterfactual execution.
 \end{proof}
 
-\paragraph{Floating-point qualification.} If the implementation only guarantees deterministic scheduling up to numerical tolerance $\epsilon$, replace equality with the implementation's declared state distance and propagate the transition stability bound. The main manuscript claims exactness only when the recorded backend makes the deterministic premise true.
+\paragraph{Floating-point qualification.} When hardware kernels guarantee deterministic execution only up to tolerance $\epsilon$, exact equality is replaced by the backend's state-distance bound.
 
 \subsection{Proof of \cref{cor:removal}}
 
 \begin{proof}
-By complete mediation, every causal path from $R$ into learned state is represented in the graph. The rollback execution removes the descendant closure of $R$. By \cref{thm:rollback}, the resulting state equals an execution without that closure. Hence no registered causal influence from $R$ remains. This does not imply that the recovered model cannot coincidentally exhibit the same output.
+Under complete mediation, every causal path from $R$ into learned state is captured in $\Graph$. Removing $\operatorname{Desc}_{\Graph}(R)$ and applying \cref{thm:rollback} yields the counterfactual state in which those transitions never ran, leaving no registered causal influence from $R$ (though unrelated clean inputs may still produce the same output text independently).
 \end{proof}
 
 \subsection{Proof of \cref{prop:influence}}
 
 \begin{proof}
-Couple contaminated and clean candidate runs at the same initial parameter and minibatch order. At step $h$, replace the contaminated fraction by clean examples. Each clipped example gradient has norm at most $G$; replacing one convex-average component can change the batch gradient by at most $2G$ times its weight. With contaminated weight at most $\alpha$, the gradient difference is at most $2\alpha G$. Multiplying by $\eta_h$ bounds the direct displacement introduced at step $h$. Under the stated nonexpansive clean update map, previous displacement is not amplified. Applying the triangle inequality and summing over $H$ steps gives \cref{eq:influence-bound}. Quarantine safety follows independently from the serving-pointer rule: the candidate namespace is not selected for ordinary inference before promotion.
+Couple the contaminated and clean candidate runs with identical initialization and minibatch order. At step $h$, replacing a contaminated example with a clean one changes that gradient term by at most $2G$ under the clipping bound $\|g(z)\|_2\le G$. With at most fraction $\alpha$ contaminated per batch, the batch-gradient difference is at most $2\alpha G$, introducing at most $2\alpha G\eta_h$ parameter displacement at step $h$. Under a nonexpansive clean update map, prior displacement is not amplified; summing over $H$ steps via the triangle inequality yields \cref{eq:influence-bound}. Quarantine safety holds independently because unpromoted candidates never serve user queries.
 \end{proof}
 
-\paragraph{Limitation.} Momentum, Adam state, and nonconvex maps can violate nonexpansiveness. In such implementations the result requires a Lipschitz factor product and may become loose. The bound is retained as a design-facing sufficient condition, not reported as a measured robustness guarantee.
+\paragraph{Limitation.} Optimizer state (e.g., Adam momentum) and nonconvex loss surfaces can violate nonexpansiveness, introducing a Lipschitz factor across steps; we retain \cref{eq:influence-bound} as a conservative design bound rather than a measured robustness certificate.
 
 \subsection{Proof of \cref{prop:storage}}
 
 \begin{proof}
-At most $N$ source/derived vertices consume $Nb_v$ bytes. Bounded out-degree $d$ yields at most $Nd$ stored edges, consuming $Ndb_e$. Each of $K$ LoRA checkpoints has $p_L$ values at $b_p$ bytes, consuming $Kp_Lb_p$. Adding implementation-specific indexes and retained replay capsules gives \cref{eq:storage-bound}. The asymptotic statements follow when $d$ and scalar width are bounded.
+At most $N$ source and derived vertices require $Nb_v$ bytes, and bounded out-degree $d$ yields at most $Nd$ edges taking $Ndb_e$ bytes. Retaining at most $K$ LoRA checkpoints of $p_L$ scalars ($b_p$ bytes each) requires $Kp_Lb_p$ bytes. Adding index and replay-capsule overheads yields \cref{eq:storage-bound}, which scales as $O(N)$ for structural lineage and $O(Kp_L)$ for checkpoints when $d$ and scalar width are fixed.
 \end{proof}
 
 \subsection{Proof of \cref{prop:replay}}
 
 \begin{proof}
-If the newest unaffected checkpoint precedes the current head by fewer than $I$ admissible events and no later object outside that interval depends on the revoked vertex, replay traverses only that suffix, at most $I-1$ ordinary events. If later derived objects or checkpoints depend on the revoked item, sound lineage invalidates them, so they must be recomputed from the recovery frontier. In the extreme, the revoked item is an ancestor of every retained checkpoint after the base; then no later checkpoint is an admissible frontier and the entire retained clean suffix must be replayed. This establishes both the conditional interval bound and the worst case.
+If the newest unaffected checkpoint sits within $I$ admissible events of the active head and no subsequent derived object outside that window depends on $R$, rollback replays at most $I-1$ ordinary events. If later derived records or checkpoints depend on $R$, lineage invalidation forces recomputation from the frontier; in the worst case where $R$ is an ancestor of every retained checkpoint after the base state, the entire retained clean suffix must be replayed.
 \end{proof}
 
 \subsection{Proof of \cref{thm:linearizable}}
 
 \begin{proof}
-The recovery barrier prevents newly arriving events from mutating the active state while replay is in progress; they are only appended to a durable queue. Replay occurs in a private namespace. The sole externally visible state change is an atomic compare-and-swap of the active head after validation. Therefore an inference beginning before the swap resolves the old immutable head, and one beginning after it resolves the complete recovered head. No active pointer names an intermediate replay state. Queued events are ordered after the swap, yielding a sequential history consistent with real-time observation.
+During recovery, the exclusive barrier queues new arrivals durably without modifying active state, while suffix replay runs in an isolated namespace. The only externally visible transition is the atomic compare-and-swap updating the active head after validation. Consequently, inference requests before the swap see the prior immutable head and requests after the swap see the fully restored head, never an intermediate state, with queued arrivals ordered strictly afterward.
 \end{proof}
 
 \section{Additional Formal Checks}
 
 \subsection{Dimensional consistency}
 
-In \cref{eq:lora}, $BA\in\mathbb{R}^{d_o\times d_i}$ and can be added to $W$. In \cref{eq:influence-bound}, $G$ has gradient units, $\eta_h$ has parameter-per-gradient units, and the product has parameter units. Storage terms in \cref{eq:storage-bound} are bytes. The objective in \cref{eq:objective} requires normalized or explicitly weighted dimensionless risk and utility terms; resource constraints retain their natural units.
+In \cref{eq:lora}, $BA\in\mathbb{R}^{d_o\times d_i}$ matches the dimensions of $W$. In \cref{eq:influence-bound}, $G$ carries gradient units, $\eta_h$ carries parameter-per-gradient units, and their product has parameter units; all terms in \cref{eq:storage-bound} have byte units, while the objective in \cref{eq:objective} combines normalized risk and utility terms under resource budgets in natural units.
 
 \subsection{Guarantee matrix}
 

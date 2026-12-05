@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.29)  3 DEC 2026 13:40
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.29)  5 DEC 2026 09:04
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -11,6 +11,7 @@ Document Class: acmart 2026/08/16 v2.20 Typesetting articles for the Associatio
 n for Computing Machinery
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/xkeyval\xkeyval.sty
 Package: xkeyval 2022/06/16 v2.9 package option processing (HA)
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\xkeyval.tex
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\xkvutils.tex
 \XKV@toks=\toks17
@@ -39,6 +40,7 @@ Package acmart Info: Not using timestamp mode on input line 158.
 Package acmart Info: Not using authordraft mode on input line 168.
 Class acmart Info: Using format sigconf, number 4 on input line 183.
 Class acmart Info: Using fontsize 10pt on input line 289.
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/amscls\amsart.cls
 Document Class: amsart 2020/05/29 v2.20.6
 \linespacing=\dimen148
@@ -47,17 +49,21 @@ Document Class: amsart 2020/05/29 v2.20.6
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
 Package: amsmath 2025/07/09 v2.17z AMS math features
 \@mathmargin=\skip50
+
 For additional information on amsmath, use the `?' option.
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
 Package: amstext 2024/11/17 v2.01 AMS text
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0 generic functions
 \@emptytoks=\toks19
 \ex@=\dimen150
-)) (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty
+))
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
 \pmbraise@=\dimen151
-) (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty
+)
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
 \inf@bad=\count278
@@ -110,10 +116,11 @@ LaTeX Info: Redefining \] on input line 2951.
 )
 LaTeX Font Info:    Trying to load font information for U+msa on input line 397
 .
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
-) (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.st
-y
+)
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty
 Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
 \symAMSa=\mathgroup4
 \symAMSb=\mathgroup5
@@ -150,6 +157,7 @@ LaTeX Info: Redefining \markboth on input line 291.
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.st
 y
 Package: microtype 2026/03/01 v3.2d Micro-typographical refinements (RS)
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty
 Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
 \etb@tempcnta=\count298
@@ -182,8 +190,8 @@ g
 File: microtype.cfg 2026/03/01 v3.2d microtype main configuration file (RS)
 )
 LaTeX Info: Redefining \microtypesetup on input line 3065.
-) (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.st
-y
+)
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \heavyrulewidth=\dimen161
 \lightrulewidth=\dimen162
@@ -211,9 +219,10 @@ Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarerr.
 sty
 Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
-)) (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/totpages\totpages.s
-ty
+))
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/totpages\totpages.sty
 Package: totpages 2005/09/19 v2.00 Totpages Package (muewi)
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/everyshi\everyshi.sty
 Package: everyshi 2020/11/18 v4.00 EveryShipout Package
 )) (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/environ\environ.sty
@@ -224,14 +233,15 @@ sty
 Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
 ))
 \@ACM@acmcp@delta=\dimen174
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/natbib\natbib.sty
 Package: natbib 2010/09/13 8.31b (PWD, AO)
 \bibhang=\skip60
 \bibsep=\skip61
 LaTeX Info: Redefining \cite on input line 694.
 \c@NAT@ctr=\count305
-) (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.st
-y
+)
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
 Package: hyperref 2025-07-12 v7.01o Hypertext links for LaTeX
 
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.st
@@ -253,9 +263,11 @@ Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
 Package pdftexcmds Info: \pdf@primitive is available.
 Package pdftexcmds Info: \pdf@ifprimitive is available.
 Package pdftexcmds Info: \pdfdraftmode found.
-)) (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty
+))
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty
 Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
-) (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
+)
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
 Package: nameref 2025-06-21 v2.57 Cross-referencing by name of section
 
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestring\getti
@@ -276,12 +288,13 @@ Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
 \@linkdim=\dimen175
 \Hy@linkcounter=\count307
 \Hy@pagecounter=\count308
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def
 File: pd1enc.def 2025-07-12 v7.01o Hyperref: PDFDocEncoding definition (HO)
 Now handling font encoding PD1 ...
 ... no UTF-8 mapping file for font encoding PD1
-) (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.st
-y
+)
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
 \Hy@SavedSpaceFactor=\count309
@@ -301,12 +314,14 @@ Package hyperref Info: Backreferencing OFF on input line 4215.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4462.
 \c@Hy@tempcnt=\count310
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
 \Urlmuskip=\muskip18
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
 LaTeX Info: Redefining \url on input line 4801.
 \XeTeXLinkMargin=\dimen176
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
 
@@ -330,6 +345,7 @@ Package hyperref Info: PDF/A mode OFF on input line 6108.
 \c@Hfootnote=\count314
 )
 Package hyperref Info: Driver (autodetected): hpdftex.
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
 File: hpdftex.def 2025-07-12 v7.01o Hyperref driver for pdfTeX
 \Fld@listcount=\count315
@@ -347,25 +363,30 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 84.
 )
 \Hy@SectionHShift=\skip62
-) (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/hyperxmp\hyperxmp.st
-y
+)
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/hyperxmp\hyperxmp.sty
 Package: hyperxmp 2024/03/17 v5.13 Store hyperref metadata in XMP format
 \hyxmp@aep@toks=\toks32
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/ifmtarg\ifmtarg.sty
 Package: ifmtarg 2018/04/16 v1.2b check for an empty argument
-) (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/base\ifthen.sty
+)
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/base\ifthen.sty
 Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
 )
 \@hyxmp@count=\count317
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/oberdiek\ifdraft.sty
 Package: ifdraft 2016/05/16 v1.4 Detect class options draft and final (HO)
-) (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifluatex.sty
+)
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifluatex.sty
 Package: ifluatex 2019/10/25 v1.5 ifluatex legacy package. Use iftex instead.
 )) (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.s
 ty
 Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
 Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty
 Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
 )
@@ -400,9 +421,10 @@ Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
 Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
 Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
 Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
-) (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.st
-y
+)
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.sty
 Package: geometry 2026/03/07 v6.0 Page Geometry
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
 Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
 )
@@ -418,10 +440,12 @@ Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
 \Gm@layouthoffset=\dimen187
 \Gm@layoutvoffset=\dimen188
 \Gm@dimlist=\toks33
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg)
-) (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/ncctools\manyfoot.st
-y
+)
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/ncctools\manyfoot.sty
 Package: manyfoot 2019/08/03 v1.11 Many Footnote Levels Package (NCC)
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/ncctools\nccfoots.sty
 Package: nccfoots 2005/02/03 v1.2 NCC Footnotes Package (NCC)
 )
@@ -435,21 +459,23 @@ Package: nccfoots 2005/02/03 v1.2 NCC Footnotes Package (NCC)
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/generic/pdftex\glyphtounicod
 e.tex) (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/cmap\cmap.sty
 Package: cmap 2021/02/06 v1.0j CMap support: searchable PDF
-) (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
+)
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
 Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
 <<t1.cmap>>)
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/libertine\libertine.st
 y
 Package: libertine 2024/04/23 (Bob Tennent) Supports Libertine and Biolinum fon
 ts for all LaTeX engines.
-(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifxetex.sty
+ (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifxetex.sty
 Package: ifxetex 2019/10/25 v0.7 ifxetex legacy package. Use iftex instead.
 ) (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/base\textcomp.sty
 Package: textcomp 2024/04/24 v2.1b Standard LaTeX package
-) (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
+)
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
 Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
-) (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/fontaxes\fontaxes.st
-y
+)
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/fontaxes\fontaxes.sty
 Package: fontaxes 2026-01-02 v2.0.2 Font selection axes (deprecated)
 Applying: [2024-11-01] Use figureversions if present on input line 74.
 
@@ -462,12 +488,14 @@ Already applied: [0000-00-00] Fall back to v1 on input line 76.
 LaTeX Info: Redefining \oldstylenums on input line 485.
 
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/libertine\LinLibertine
-_I.tex)) (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/inconsolata\z
-i4.sty
+_I.tex))
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/inconsolata\zi4.sty
 Package: zi4 2019/05/17 v1.12
+
 `inconsolata-zi4' v1.12, 2019/05/17 Text macros for Inconsolata (msharpe)
 \zifour@ocount=\count323
-) (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/newtx\newtxmath.sty
+)
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/newtx\newtxmath.sty
 Package: newtxmath 2024/09/22 v1.754
 
 `newtxmath' v1.754, 2024/09/22 Math macros based originally on txfonts (msharpe
@@ -476,7 +504,7 @@ Package: newtxmath 2024/09/22 v1.754
 Package: centernot 2016/05/16 v1.4 Centers the not symbol horizontally (HO)
 )
 \tx@cntz=\count324
-(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/generic/binhex\binhex.tex)
+ (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/generic/binhex\binhex.tex)
 \tx@Isdigit=\count325
 \tx@IsAlNum=\count326
 \tx@tA=\toks34
@@ -598,15 +626,19 @@ LaTeX Info: Redefining \openbox on input line 3027.
 Package: pifont 2020/03/25 PSNFSS-v9.3 Pi font support (SPQR) 
 LaTeX Font Info:    Trying to load font information for U+pzd on input line 63.
 
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\upzd.fd
 File: upzd.fd 2001/06/04 font definitions for U/pzd.
 )
 LaTeX Font Info:    Trying to load font information for U+psy on input line 64.
 
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\upsy.fd
 File: upsy.fd 2001/06/04 font definitions for U/psy.
-)) (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption.sty
+))
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption.sty
 Package: caption 2023/08/05 v3.6o Customizing captions (AR)
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption3.sty
 Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
 \caption@tempdima=\dimen190
@@ -627,7 +659,8 @@ e AMS and SMF document classes (AR)
 \c@caption@flags=\count327
 \c@continuedfloat=\count328
 Package caption Info: hyperref package is loaded.
-) (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty
+)
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty
 Package: float 2001/11/08 v1.3d Float enhancements (AL)
 \c@float@type=\count329
 \float@exts=\toks37
@@ -649,8 +682,10 @@ Class acmart Info: Printing CCS on input line 1812.
 Class acmart Info: Printing bibformat on input line 1812.
 Class acmart Info: Suppressing folios on input line 1819.
 Class acmart Info: Setting authorsperrow to 0 on input line 1822.
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/comment\comment.sty
 \CommentStream=\write3
+
 Excluding comment 'comment') Excluding comment 'CCSXML'
 \c@@concepts=\count333
 \mktitle@bx=\box59
@@ -659,6 +694,7 @@ Excluding comment 'comment') Excluding comment 'CCSXML'
 \author@bx=\box62
 \author@bx@wd=\dimen256
 \author@bx@sep=\skip67
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/fancyhdr\fancyhdr.sty
 Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
 
@@ -688,8 +724,8 @@ nuxLibertineT-TLF.
 )
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
 (Font)              scaled to size 10.0pt on input line 3615.
-) (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/multirow\multirow.st
-y
+)
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/multirow\multirow.sty
 Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
 \multirow@colwidth=\skip82
 \multirow@cntb=\count334
@@ -697,6 +733,7 @@ Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
 \bigstrutjot=\dimen257
 ) (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/tools\tabularx.sty
 Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty
 Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
 \col@sep=\dimen258
@@ -729,6 +766,7 @@ Package: algpseudocode
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/algorithmicx\algorithm
 icx.sty
 Package: algorithmicx 2005/04/27 v1.2 Algorithmicx
+
 Document Style algorithmicx 1.2 - a greatly improved `algorithmic' style
 \c@ALG@line=\count337
 \c@ALG@rem=\count338
@@ -1002,8 +1040,8 @@ ty
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfkeys.
 sty
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkey
-s.code.tex)) (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/pgf/math\
-pgfmath.sty
+s.code.tex))
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/pgf/math\pgfmath.sty
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.cod
 e.tex))
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgffor
@@ -1053,8 +1091,8 @@ File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/ti
 kz/libraries\tikzlibrarytopaths.code.tex
 File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-))) (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/pgfplots\pgfplots.
-sty
+)))
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/pgfplots\pgfplots.sty
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.re
 vision.tex)
 Package: pgfplots 2021/05/15 v1.18.1 Data Visualization (1.18.1)
@@ -1180,8 +1218,8 @@ File: tikzlibraryplotmarks.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflib
 raryplotmarks.code.tex
 File: pgflibraryplotmarks.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-))) (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/enumitem\enumitem.
-sty
+)))
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/enumitem\enumitem.sty
 Package: enumitem 2025/02/06 v3.11 Customized lists
 \enitkv@toks@=\toks63
 \labelindent=\skip89
@@ -1296,11 +1334,13 @@ Class acmart Info: Setting authorsperrow to 3 on input line 21.
 Package hyperref Info: Option `pdfdisplaydoctitle' set `true' on input line 44.
 
 \c@theorem=\count379
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/preprint\balance.sty
 Package: balance 1999/02/23 4.3 (PWD)
 \oldvsize=\dimen334
-) Excluding comment 'screenonly' Include comment 'printonly' Include comment 'a
-nonsuppress'
+)
+Excluding comment 'screenonly' Include comment 'printonly'
+Include comment 'anonsuppress'
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pd
 ftex.def
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
@@ -1311,6 +1351,7 @@ File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 LaTeX Font Info:    Checking defaults for OML/nxlmi/m/it on input line 44.
 LaTeX Font Info:    Trying to load font information for OML+nxlmi on input line
  44.
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/newtx\omlnxlmi.fd
 File: omlnxlmi.fd 2013/11/19 Fontinst v1.933 font definitions for OML/nxlmi.
 )
@@ -1328,6 +1369,7 @@ LaTeX Font Info:    ... okay on input line 44.
 LaTeX Font Info:    Checking defaults for U/ntxexa/m/n on input line 44.
 LaTeX Font Info:    Trying to load font information for U+ntxexa on input line 
 44.
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/newtx\untxexa.fd
 File: untxexa.fd 2012/04/16 Fontinst v1.933 font definitions for U/ntxexa.
 )
@@ -1339,6 +1381,7 @@ LaTeX Font Info:    ... okay on input line 44.
 LaTeX Font Info:    Checking defaults for LMS/ntxsy/m/n on input line 44.
 LaTeX Font Info:    Trying to load font information for LMS+ntxsy on input line
  44.
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/newtx\lmsntxsy.fd
 File: lmsntxsy.fd 2016/07/02 Fontinst v1.933 font definitions for LMS/ntxsy.
 )
@@ -1346,6 +1389,7 @@ LaTeX Font Info:    ... okay on input line 44.
 LaTeX Font Info:    Checking defaults for LMX/ntxexx/m/n on input line 44.
 LaTeX Font Info:    Trying to load font information for LMX+ntxexx on input lin
 e 44.
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/newtx\lmxntxexx.fd
 File: lmxntxexx.fd 2016/07/03 Fontinst v1.933 font definitions for LMX/ntxexx.
 )
@@ -1388,16 +1432,19 @@ LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
 (Font)              scaled to size 5.5pt on input line 44.
 LaTeX Font Info:    Trying to load font information for U+msa on input line 44.
 
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
 LaTeX Font Info:    Trying to load font information for U+msb on input line 44.
+
 
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 LaTeX Font Info:    Trying to load font information for U+ntxmia on input line 
 44.
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/newtx\untxmia.fd
 File: untxmia.fd 2024/04/09 Fontinst v1.933 font definitions for U/ntxmia.
 )
@@ -1409,6 +1456,7 @@ LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
 (Font)              scaled to size 5.5pt on input line 44.
 LaTeX Font Info:    Trying to load font information for U+ntxsym on input line 
 44.
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/newtx\untxsym.fd
 File: untxsym.fd 2023/08/16 Fontinst v1.933 font definitions for U/ntxsym.
 )
@@ -1420,6 +1468,7 @@ LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
 (Font)              scaled to size 5.5pt on input line 44.
 LaTeX Font Info:    Trying to load font information for U+ntxsyc on input line 
 44.
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/newtx\untxsyc.fd
 File: untxsyc.fd 2012/04/12 Fontinst v1.933 font definitions for U/ntxsyc.
 )
@@ -1459,6 +1508,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 Package hyperref Info: Link coloring OFF on input line 44.
+
 (main_acm.out) (main_acm.out)
 \@outlinefile=\write5
 \openout5 = `main_acm.out'.
@@ -1532,6 +1582,7 @@ tim
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: float package is loaded.
 Package caption Info: End \AtBeginDocument code.
+
 Package pgfplots notification 'compat/show suggested version=true': document ha
 s been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
 
@@ -1559,6 +1610,7 @@ LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
 (Font)              scaled to size 10.95pt on input line 122.
 
+
 Class acmart Warning: No city present for an affiliation.
 
 
@@ -1585,6 +1637,18 @@ LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/it' will be
 (Font)              scaled to size 10.0pt on input line 1.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/sc' will be
 (Font)              scaled to size 10.0pt on input line 1.
+LaTeX Font Info:    Trying to load font information for T1+zi4 on input line 1.
+
+
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/inconsolata\t1zi4.fd
+File: t1zi4.fd 2018/01/14 T1/zi4 (Inconsolata)
+)
+LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
+(Font)              scaled to size 10.0pt on input line 1.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `zi4' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/n' will be
 (Font)              scaled to size 10.0pt on input line 1.
 Package microtype Info: Loading generic protrusion settings for font family
@@ -1605,9 +1669,11 @@ LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
 (Font)              scaled to size 10.0pt on input line 1.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
 (Font)              scaled to size 7.3pt on input line 1.
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
-) (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msb.cfg
+)
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
@@ -1631,6 +1697,13 @@ LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
 (Font)              scaled to size 5.5pt on input line 1.
 )
+Overfull \hbox (9.85204pt too wide) in paragraph at lines 1--122
+\T1/LinuxLibertineT-TLF/m/n/10 (-20) ments, \T1/LinuxLibertineT-TLF/m/sc/10 (-2
+0) Poi-sonGuard \T1/LinuxLibertineT-TLF/m/n/10 (-20) elim-i-nates both RAG back
+-doors ($\OT1/LinuxLibertineT-TLF/m/n/10 (-20) 95\OML/nxlmi/m/it/10 :\OT1/Linux
+LibertineT-TLF/m/n/10 (-20) 0% \LMS/ntxsy/m/n/10 !
+ []
+
 LaTeX Font Info:    Trying to load font information for TS1+LinuxLibertineT-TLF
  on input line 122.
 
@@ -1648,23 +1721,32 @@ Package microtype Info: Loading generic protrusion settings for font family
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
+
 (sections/introduction.tex
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 7.0pt on input line 9.
-[1.1{C:/Users/Lenovo/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users
-/Lenovo/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_25tcsq.enc
-}{C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_
-76gpa5.enc}
+(Font)              scaled to size 7.0pt on input line 7.
+ [1.1{C:/Users/Lenovo/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/User
+s/Lenovo/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_25tcsq.en
+c}{C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn
+_76gpa5.enc}
 
 {C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_n
 h77jq.enc}{C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libert
 ine/lbtn_7grukw.enc}{C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/enc/dv
 ips/libertine/lbtn_ncsllp.enc}{C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fo
-nts/enc/dvips/libertine/lbtn_oexx6f.enc}{C:/Users/Lenovo/AppData/Local/Programs
-/MiKTeX/fonts/enc/dvips/libertine/lbtn_naooyc.enc}]
-Overfull \hbox (10.1997pt too wide) in paragraph at lines 22--23
-[]\T1/LinuxLibertineT-TLF/m/n/10 (-20) We give sufficient-condition the-o-rems 
-for non-laundering
+nts/enc/dvips/inconsolata/i4-t1-4.enc}{C:/Users/Lenovo/AppData/Local/Programs/M
+iKTeX/fonts/enc/dvips/libertine/lbtn_oexx6f.enc}{C:/Users/Lenovo/AppData/Local/
+Programs/MiKTeX/fonts/enc/dvips/libertine/lbtn_naooyc.enc}]
+Overfull \hbox (18.79019pt too wide) in paragraph at lines 10--11
+[]\T1/LinuxLibertineT-TLF/m/n/10 (-20) To ad-dress these gaps, we pro-pose \T1/
+LinuxLibertineT-TLF/m/sc/10 (-20) Poi-sonGuard\T1/LinuxLibertineT-TLF/m/n/10 (-
+20) , a provenance-
+ []
+
+
+Overfull \hbox (58.9855pt too wide) in paragraph at lines 12--13
+\T1/LinuxLibertineT-TLF/m/n/10 (-20) Graft [[]]; (2) real LoRA cross-sink laun-
+der-ing on \T1/zi4/m/n/10 Qwen2.5-0.5B-Instruct
  []
 
 (figures/tikz_architecture.tex
@@ -1674,59 +1756,60 @@ LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/n' will be
 (Font)              scaled to size 9.0pt on input line 3.
 )
 
-Class acmart Warning: A possible image without description on input line 35.
+Class acmart Warning: A possible image without description on input line 23.
 
-) (sections/related_work.tex
-Overfull \hbox (2.85724pt too wide) in paragraph at lines 4--5
-\T1/LinuxLibertineT-TLF/m/n/10 (-20) prove-nance, un-learn-ing, and fed-er-ated
- ro-bust-ness. The bound-
+) (sections/related_work.tex [2.2]
+Overfull \hbox (10.09834pt too wide) in paragraph at lines 24--25
+\T1/LinuxLibertineT-TLF/m/n/10 (-20) fine-tuning fea-si-ble. Work-loads such as
+ LaMP [[]], Per-sonaChat
  []
 
 
-Underfull \vbox (badness 6094) has occurred while \output is active []
-
-[2.2]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-[3.3]
+ [3.3]
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 9.0pt on input line 58.
+(Font)              scaled to size 9.0pt on input line 52.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 6.6pt on input line 58.
+(Font)              scaled to size 6.6pt on input line 52.
 LaTeX Font Info:    Font shape `OML/nxlmi/m/it' will be
-(Font)              scaled to size 9.0pt on input line 58.
+(Font)              scaled to size 9.0pt on input line 52.
 LaTeX Font Info:    Font shape `OML/nxlmi/m/it' will be
-(Font)              scaled to size 6.6pt on input line 58.
+(Font)              scaled to size 6.6pt on input line 52.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 9.0pt on input line 58.
+(Font)              scaled to size 9.0pt on input line 52.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 6.6pt on input line 58.
+(Font)              scaled to size 6.6pt on input line 52.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 9.0pt on input line 58.
+(Font)              scaled to size 9.0pt on input line 52.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 6.6pt on input line 58.
+(Font)              scaled to size 6.6pt on input line 52.
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 9.0pt on input line 58.
+(Font)              scaled to size 9.0pt on input line 52.
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 6.6pt on input line 58.
+(Font)              scaled to size 6.6pt on input line 52.
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 9.0pt on input line 58.
+(Font)              scaled to size 9.0pt on input line 52.
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 6.6pt on input line 58.
+(Font)              scaled to size 6.6pt on input line 52.
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 9.0pt on input line 58.
+(Font)              scaled to size 9.0pt on input line 52.
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 6.6pt on input line 58.
+(Font)              scaled to size 6.6pt on input line 52.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 9.0pt on input line 58.
+(Font)              scaled to size 9.0pt on input line 52.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 6.6pt on input line 58.
+(Font)              scaled to size 6.6pt on input line 52.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/sc' will be
-(Font)              scaled to size 9.0pt on input line 58.
-) (sections/preliminaries.tex [4.4]
+(Font)              scaled to size 9.0pt on input line 52.
+)
+(sections/preliminaries.tex
+Overfull \hbox (16.63339pt too wide) in paragraph at lines 4--5
+\T1/LinuxLibertineT-TLF/m/n/10 (-20) over an append-only se-quence of in-ges-ti
+on events $\LMS/ntxsy/m/n/10 E \U/ntxmia/m/it/10 = \LMS/ntxsy/m/n/10 ¹\OML/nxlm
+i/m/it/10 e[]; e[]; []\LMS/ntxsy/m/n/10 º$
+ []
+
 LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
 (Font)              scaled to size 10.0pt on input line 17.
 
@@ -1753,43 +1836,29 @@ LaTeX Font Info:    Font shape `OT1/LinuxBiolinumT-TLF/m/n' will be
 (Font)              scaled to size 7.3pt on input line 28.
 LaTeX Font Info:    Font shape `OT1/LinuxBiolinumT-TLF/m/n' will be
 (Font)              scaled to size 5.5pt on input line 28.
-) (sections/system_model.tex
+) (sections/system_model.tex [4.4{C:/Users/Lenovo/AppData/Local/Programs/MiKTeX
+/fonts/enc/dvips/libertine/lbtn_edcawa.enc}]
 Overfull \hbox (9.77078pt too wide) in paragraph at lines 19--20
 [][]\T1/LinuxLibertineT-TLF/m/sc/10 (-20) Assumption 2 (Com-plete me-di-a-tion)
 . []\T1/LinuxLibertineT-TLF/m/it/10 (-20) Ev-ery state-changing
  []
 
-[5.5{C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/lb
-tn_edcawa.enc}]
+
 Overfull \hbox (3.9956pt too wide) in paragraph at lines 24--25
 [][]\T1/LinuxLibertineT-TLF/m/sc/10 (-20) Assumption 3 (Ap-pend-only event iden
 -tity). []\T1/LinuxLibertineT-TLF/m/it/10 (-20) Each event
  []
 
-
-Overfull \hbox (6.73479pt too wide) in paragraph at lines 63--64
- []\T1/LinuxLibertineT-TLF/m/it/10 (-20) Topic-alignment check-point.[] \T1/Lin
-uxLibertineT-TLF/m/n/10 (-20) The ar-chi-tec-ture re-mains single-
- []
-
-(figures/tikz_threat_privacy_robustness.tex
+[5.5] (figures/tikz_threat_privacy_robustness.tex
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/n' will be
 (Font)              scaled to size 6.6pt on input line 29.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/n' will be
 (Font)              scaled to size 5.5pt on input line 29.
 )
 
-Class acmart Warning: A possible image without description on input line 70.
+Class acmart Warning: A possible image without description on input line 66.
 
-) (sections/problem_formulation.tex [6.6]
-Overfull \hbox (19.88126pt too wide) in paragraph at lines 45--46
-\T1/LinuxLibertineT-TLF/m/n/10 (-20) Let $\OML/nxlmi/m/it/10 D[]$ \T1/LinuxLibe
-rtineT-TLF/m/n/10 (-20) be a held-out be-nign per-son-al-iza-tion set and $\OML
-/nxlmi/m/it/10 U\LMS/ntxsy/m/n/10 ¹\OML/nxlmi/m/it/10 S\OT1/LinuxLibertineT-TLF
-/m/n/10 (-20) ; \OML/nxlmi/m/it/10 D[]\LMS/ntxsy/m/n/10 º$
- []
-
-
+) (sections/problem_formulation.tex
 Overfull \hbox (15.338pt too wide) detected at line 54
 [][][][][]  \LMS/ntxsy/m/n/10 R[] Ï \OML/nxlmi/m/it/10 ^^U[]\U/ntxmia/m/it/10 ^
 ^A\OML/nxlmi/m/it/10 U \LMS/ntxsy/m/n/10 Ï \OML/nxlmi/m/it/10 ^^U[][] [] C[] \L
@@ -1797,7 +1866,7 @@ MS/ntxsy/m/n/10 ^^T \OML/nxlmi/m/it/10 B[];  C[] \LMS/ntxsy/m/n/10 ^^T \OML/nxl
 mi/m/it/10 B[];  C[] \LMS/ntxsy/m/n/10 ^^T \OML/nxlmi/m/it/10 B[];
  []
 
-(figures/tikz_method_pipeline.tex
+[6.6] (figures/tikz_method_pipeline.tex
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/n' will be
 (Font)              scaled to size 7.0pt on input line 28.
 )
@@ -1805,32 +1874,12 @@ LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/n' will be
 Class acmart Warning: A possible image without description on input line 70.
 
 ) (sections/methodology.tex [7.7]
-Overfull \hbox (23.6414pt too wide) in paragraph at lines 52--53
-[]\T1/LinuxLibertineT-TLF/b/n/10 (-20) Behavioral au-dit: \T1/LinuxLibertineT-T
-LF/m/n/10 (-20) com-pare clean-task util-ity, re-fusal/format
+Overfull \hbox (5.03978pt too wide) in paragraph at lines 48--49
+\T1/LinuxLibertineT-TLF/m/n/10 (-20) Promotion com-mits the ac-tive check-point
+ pointer via compare-
  []
 
-
-Underfull \vbox (badness 3884) has occurred while \output is active []
-
-[8.8]) (sections/theory.tex
-Overfull \hbox (7.99907pt too wide) in paragraph at lines 80--1
-\T1/LinuxLibertineT-TLF/m/n/10 (-20) the locked method fam-ily: provenance-carr
-ied se-lec-tion, shared
- []
-
-
-Overfull \hbox (3.42953pt too wide) in paragraph at lines 80--1
-\T1/LinuxLibertineT-TLF/m/n/10 (-20) mem-ory/adapter lin-eage, quar-an-tine, pr
-o-mo-tion, and rollback-
- []
-
-
-Overfull \hbox (3.47539pt too wide) in paragraph at lines 13--14
-[][]\T1/LinuxLibertineT-TLF/m/sc/10 (-20) Assumption 5 (Pol-icy mono-tonic-ity)
-. []\T1/LinuxLibertineT-TLF/m/it/10 (-20) With-out a recorded
- []
-
+) (sections/theory.tex
 
 LaTeX Warning: cref reference format for label type `assumption' undefined on i
 nput line 18.
@@ -1855,142 +1904,130 @@ nput line 37.
 LaTeX Warning: cref reference format for label type `assumption' undefined on i
 nput line 37.
 
-
-Overfull \hbox (2.87921pt too wide) in paragraph at lines 49--50
-\T1/LinuxLibertineT-TLF/m/it/10 (-20) each train-ing ex-am-ple $\OML/nxlmi/m/it
-/10 z$\T1/LinuxLibertineT-TLF/m/it/10 (-20) , the clipped gra-di-ent sat-is-fie
-s $\LMS/ntxsy/m/n/10 k\OML/nxlmi/m/it/10 g\LMS/ntxsy/m/n/10 ¹\OML/nxlmi/m/it/10
- z\LMS/ntxsy/m/n/10 ºk[] ^^T
- []
-
-[9.9]
-Overfull \hbox (11.41592pt too wide) in paragraph at lines 66--67
-[][]\T1/LinuxLibertineT-TLF/m/sc/10 (-20) Proposition 7.6 (Stor-age bound). []\
-T1/LinuxLibertineT-TLF/m/it/10 (-20) Sup-pose $\OML/nxlmi/m/it/10 N$ \T1/LinuxL
-ibertineT-TLF/m/it/10 (-20) source/derived
- []
-
-
-Overfull \hbox (3.96584pt too wide) in paragraph at lines 90--91
-\T1/LinuxLibertineT-TLF/m/n/10 (-20) The guar-an-tees fail cleanly rather than 
-silently. An un-recorded
+[8.8]
+Overfull \hbox (5.09804pt too wide) in paragraph at lines 79--80
+[]\T1/LinuxLibertineT-TLF/m/n/10 (-20) In other words, higher check-point fre-q
+uency can-not shorten
  []
 
 ) (sections/algorithm.tex
-Overfull \hbox (13.74217pt too wide) in paragraph at lines 92--1
-\T1/LinuxLibertineT-TLF/m/n/10 (-20) the locked sig-na-ture: non-laundering, ex
--act restora-tion, bounded
+Overfull \hbox (21.21202pt too wide) in paragraph at lines 4--5
+\T1/LinuxLibertineT-TLF/m/n/10 (-20) This sec-tion out-lines the op-er-a-tional
+ re-al-iza-tion of \T1/LinuxLibertineT-TLF/m/sc/10 (-20) Poi-sonGuard\T1/LinuxL
+ibertineT-TLF/m/n/10 (-20) 's
  []
 
-
-Overfull \hbox (1.53304pt too wide) in paragraph at lines 4--5
-\T1/LinuxLibertineT-TLF/m/sc/10 (-20) sonGuard\T1/LinuxLibertineT-TLF/m/n/10 (-
-20) 's dual-sink life-cy-cle. Com-plete for-mal pseu-docode
+[9.9]
+Overfull \hbox (2.59734pt too wide) in paragraph at lines 18--19
+\T1/LinuxLibertineT-TLF/m/n/10 (-20) When pre-vi-ously ad-mit-ted events $\OML/
+nxlmi/m/it/10 R$ \T1/LinuxLibertineT-TLF/m/n/10 (-20) are re-voked ([]Al-go-rit
+hm 2[]),
  []
 
-
-Overfull \hbox (3.71007pt too wide) in paragraph at lines 13--14
-[]\T1/LinuxLibertineT-TLF/b/n/10 (-20) Atomic Compare-and-Swap Pro-mo-tion: \T1
-/LinuxLibertineT-TLF/m/n/10 (-20) If au-dit passes
- []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-[10.10]) (sections/experiments.tex
+) (sections/experiments.tex
 
 Package enumitem Warning: Negative labelwidth. This does not make much
 (enumitem)                sense, on input line 7.
 
 
-Overfull \hbox (23.26595pt too wide) in paragraph at lines 9--10
-[]\T1/LinuxLibertineT-TLF/m/n/10 (-20) How ef-fec-tively does provenance-
+Overfull \hbox (4.59846pt too wide) in paragraph at lines 8--9
+[]\T1/LinuxLibertineT-TLF/m/n/10 (-20) Does un-medi-ated in-ges-tion
  []
 
 
-Overfull \hbox (5.45308pt too wide) in paragraph at lines 10--11
-[]\T1/LinuxLibertineT-TLF/m/n/10 (-20) How does lin-eage roll-back
+Overfull \hbox (49.29489pt too wide) in paragraph at lines 20--21
+[]\T1/LinuxLibertineT-TLF/b/n/10 (-20) LoRA Cross-Sink Laun-der-ing: \T1/LinuxL
+ibertineT-TLF/m/n/10 (-20) Fine-tunes \T1/zi4/m/n/10 Qwen2.5-0.5B-Instruct
  []
 
-LaTeX Font Info:    Trying to load font information for T1+zi4 on input line 17
-.
-(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/inconsolata\t1zi4.fd
-File: t1zi4.fd 2018/01/14 T1/zi4 (Inconsolata)
-)
-LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
-(Font)              scaled to size 10.0pt on input line 17.
-Package microtype Info: Loading generic protrusion settings for font family
-(microtype)             `zi4' (encoding: T1).
-(microtype)             For optimal results, create family-specific settings.
-(microtype)             See the microtype manual for details.
 
-Overfull \hbox (6.94806pt too wide) in paragraph at lines 17--18
- []\T1/LinuxLibertineT-TLF/m/it/10 (-20) Hardware and En-vi-ron-ment.[] \T1/Lin
-uxLibertineT-TLF/m/n/10 (-20) Real-device sys-tem mi-crobench-
+Overfull \hbox (66.48665pt too wide) in paragraph at lines 21--22
+\T1/LinuxLibertineT-TLF/m/n/10 (-20) phys-i-cal Xi-aomi 13T (\T1/zi4/m/n/10 230
+6EPN60G\T1/LinuxLibertineT-TLF/m/n/10 (-20) , An-droid 16 build \T1/zi4/m/n/10 
+BP2A.250605.031.A3\T1/LinuxLibertineT-TLF/m/n/10 (-20) )
  []
 
-LaTeX Font Info:    Font shape `T1/zi4/b/n' will be
-(Font)              scaled to size 10.0pt on input line 25.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/sc' will be
-(Font)              scaled to size 9.0pt on input line 40.
+(Font)              scaled to size 9.0pt on input line 48.
 LaTeX Font Info:    Font shape `OT1/LinuxBiolinumT-TLF/m/n' will be
-(Font)              scaled to size 8.0pt on input line 40.
+(Font)              scaled to size 8.0pt on input line 48.
 LaTeX Font Info:    Font shape `OT1/LinuxBiolinumT-TLF/m/n' will be
-(Font)              scaled to size 6.0pt on input line 40.
-
-Overfull \hbox (1.31895pt too wide) in paragraph at lines 47--48
-\T1/LinuxLibertineT-TLF/m/n/10 (-20) me-dian (IQR $\OT1/LinuxLibertineT-TLF/m/n
-/10 (-20) 2\OML/nxlmi/m/it/10 :\OT1/LinuxLibertineT-TLF/m/n/10 (-20) 5%$\T1/Lin
-uxLibertineT-TLF/m/n/10 (-20) , range $\OT1/LinuxLibertineT-TLF/m/n/10 (-20) 87
-\OML/nxlmi/m/it/10 :\OT1/LinuxLibertineT-TLF/m/n/10 (-20) 5%$\T1/LinuxLibertine
-T-TLF/m/n/10 (-20) --$\OT1/LinuxLibertineT-TLF/m/n/10 (-20) 100\OML/nxlmi/m/it/
-10 :\OT1/LinuxLibertineT-TLF/m/n/10 (-20) 0%$\T1/LinuxLibertineT-TLF/m/n/10 (-2
-0) ) on Strat-e-gyQA. Delet-
- []
-
+(Font)              scaled to size 6.0pt on input line 48.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/sb/n' will be
-(Font)              scaled to size 10.0pt on input line 50.
+(Font)              scaled to size 10.0pt on input line 51.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/sb/n' will be
-(Font)              scaled to size 7.3pt on input line 50.
+(Font)              scaled to size 7.3pt on input line 51.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/sb/n' will be
-(Font)              scaled to size 5.5pt on input line 50.
+(Font)              scaled to size 5.5pt on input line 51.
+LaTeX Font Info:    Font shape `T1/zi4/b/n' will be
+(Font)              scaled to size 10.0pt on input line 58.
 
-Overfull \hbox (8.9447pt too wide) in paragraph at lines 50--51
- []\T1/LinuxLibertineT-TLF/m/it/10 (-20) Protection via Com-plete Me-di-a-tion 
-(RQ2).[] \T1/LinuxLibertineT-TLF/m/n/10 (-20) With \T1/LinuxLibertineT-TLF/m/sc
-/10 (-20) Poi-sonGuard
+Underfull \hbox (badness 10000) in paragraph at lines 58--58
+[]\T1/LinuxLibertineT-TLF/b/n/10 (+20) Table 5: |Real LoRA cross-sink laun-der-
+ing
  []
 
 
-Overfull \hbox (6.6476pt too wide) in paragraph at lines 55--56
-\T1/LinuxLibertineT-TLF/m/n/10 (-20) clean util-ity to $\OT1/LinuxLibertineT-TL
-F/m/n/10 (-20) 67\OML/nxlmi/m/it/10 :\OT1/LinuxLibertineT-TLF/m/n/10 (-20) 5%$ 
-\T1/LinuxLibertineT-TLF/m/n/10 (-20) with no weight re-cov-ery ($[] \U/ntxmia/m
-/it/10 =
+Underfull \hbox (badness 10000) in paragraph at lines 58--58
+\T1/LinuxLibertineT-TLF/b/n/10 (+20) (\T1/zi4/b/n/10 Qwen2.5-0.5B-Instruct\T1/L
+inuxLibertineT-TLF/b/n/10 (+20) , 5 seeds, post-deletion
  []
 
-[11.11{C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/inconsolat
-a/i4-t1-4.enc}{C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/li
-bertine/lbtn_fygcup.enc}]
-LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/scit' will be
-(Font)              scaled to size 10.0pt on input line 61.
-) (sections/discussion.tex) (sections/conclusion.tex
+LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/sb/n' will be
+(Font)              scaled to size 9.0pt on input line 73.
+LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/sb/n' will be
+(Font)              scaled to size 6.6pt on input line 73.
+LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/sb/n' will be
+(Font)              scaled to size 8.0pt on input line 73.
+LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/sb/n' will be
+(Font)              scaled to size 6.0pt on input line 73.
+LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
+(Font)              scaled to size 6.0pt on input line 73.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [10.10{C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine
+/lbtn_fygcup.enc}]
+Underfull \hbox (badness 1102) in paragraph at lines 112--112
+\T1/LinuxLibertineT-TLF/b/n/10 (+20) in-val-i-da-tion (5 seeds) with mea-sured 
+Xi-aomi 13T
+ []
+
+) (sections/discussion.tex
+Overfull \hbox (36.52614pt too wide) in paragraph at lines 128--1
+\T1/LinuxLibertineT-TLF/m/n/10 (-20) On the phys-i-cal Xi-aomi 13T, Mo-bile-Fin
+e-Tuner ex-e-cutes \T1/zi4/m/n/10 Qwen2.5-0.5B
+ []
+
+[11.11{C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/
+lbtn_tlukpt.enc}]
+Overfull \hbox (4.72403pt too wide) in paragraph at lines 8--9
+\T1/LinuxLibertineT-TLF/m/n/10 (-20) the lin-eage ser-vice min-i-mizes stored m
+eta-data, pseudonymizes
+ []
+
+) (sections/conclusion.tex
 Overfull \hbox (16.60497pt too wide) in paragraph at lines 12--1
 \T1/LinuxLibertineT-TLF/m/n/10 (-20) com-plete me-di-a-tion. \T1/LinuxLibertine
 T-TLF/b/n/10 (-20) De-ter-min-ism: \T1/LinuxLibertineT-TLF/m/n/10 (-20) Non-de-
 ter-min-is-tic GPU/NPU
  []
 
-) (main_acm.bbl
+
+Overfull \hbox (16.25594pt too wide) in paragraph at lines 12--1
+\T1/LinuxLibertineT-TLF/m/n/10 (-20) rather than user in-tent, so user-retyped 
+trig-gers by-pass untrusted-
+ []
+
+)
+Overfull \hbox (4.9689pt too wide) in paragraph at lines 141--142
+\T1/LinuxLibertineT-TLF/m/n/10 (-20) bench-mark datasets (Strat-e-gyQA, AESLC, 
+Per-sonaChat, LaMP-
+ []
+
+(main_acm.bbl
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/it' will be
 (Font)              scaled to size 8.0pt on input line 50.
-LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/sb/n' will be
-(Font)              scaled to size 8.0pt on input line 56.
-LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/sb/n' will be
-(Font)              scaled to size 6.0pt on input line 56.
-[12.12{C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/libertine/
-lbtn_tlukpt.enc}{C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/
-libertine/lbtn_iqbcqn.enc}]
 LaTeX Info: Redefining \tempurl on input line 69.
 LaTeX Info: Redefining \tempurl on input line 85.
 
@@ -2012,6 +2049,7 @@ LaTeX Info: Redefining \tempurl on input line 273.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
+ [12.12]
 LaTeX Info: Redefining \tempurl on input line 288.
 LaTeX Info: Redefining \tempurl on input line 306.
 LaTeX Info: Redefining \tempurl on input line 323.
@@ -2030,7 +2068,6 @@ LaTeX Info: Redefining \tempurl on input line 545.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-[13.13]
 LaTeX Info: Redefining \tempurl on input line 561.
 LaTeX Info: Redefining \tempurl on input line 576.
 LaTeX Info: Redefining \tempurl on input line 595.
@@ -2061,6 +2098,7 @@ LaTeX Info: Redefining \tempurl on input line 784.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
+ [13.13]
 LaTeX Info: Redefining \tempurl on input line 801.
 LaTeX Info: Redefining \tempurl on input line 818.
 LaTeX Info: Redefining \tempurl on input line 834.
@@ -2078,7 +2116,6 @@ LaTeX Info: Redefining \tempurl on input line 1022.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-[14.14]
 LaTeX Info: Redefining \tempurl on input line 1037.
 LaTeX Info: Redefining \tempurl on input line 1055.
 LaTeX Info: Redefining \tempurl on input line 1073.
@@ -2086,7 +2123,8 @@ LaTeX Info: Redefining \tempurl on input line 1091.
 LaTeX Info: Redefining \tempurl on input line 1106.
 LaTeX Info: Redefining \tempurl on input line 1122.
 LaTeX Info: Redefining \tempurl on input line 1138.
-) (appendix/algorithms.tex
+)
+(appendix/algorithms.tex
 Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
 put line 7.
 ) (appendix/proofs.tex (figures/tikz_theory_diagram.tex)
@@ -2098,195 +2136,170 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `\new@ifnextchar' on input line 11.
 
 
-Underfull \vbox (badness 5667) has occurred while \output is active []
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
+ [14.14]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `\new@ifnextchar' on input line 17.
 
-[15.15]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `\new@ifnextchar' on input line 27.
 
-
-Overfull \hbox (2.0441pt too wide) in paragraph at lines 30--31
-[]\T1/LinuxLibertineT-TLF/m/n/10 (-20) Let the orig-i-nal event or-der af-ter $
-\OML/nxlmi/m/it/10 c[]$ \T1/LinuxLibertineT-TLF/m/n/10 (-20) be $\LMS/ntxsy/m/n
-/10 ¹\OML/nxlmi/m/it/10 e[]; [] ; e[]\LMS/ntxsy/m/n/10 º$
- []
-
-
-Overfull \hbox (3.25996pt too wide) in paragraph at lines 32--33
-[]\T1/LinuxLibertineT-TLF/m/n/10 (-20) Before the first event, states are equal
- by check-point restora-
- []
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\new@ifnextchar' on input line 37.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\new@ifnextchar' on input line 43.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\new@ifnextchar' on input line 51.
-
-
-Underfull \vbox (badness 2073) has occurred while \output is active []
-
-[16.16
+[15.15
 pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.1}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.55 \end{proof}
+l.31 \end{proof}
                 
 pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.2}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.55 \end{proof}
+l.31 \end{proof}
                 
 pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.3}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.55 \end{proof}
+l.31 \end{proof}
                 
 pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.4}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.55 \end{proof}
+l.31 \end{proof}
                 
 pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.5}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.55 \end{proof}
+l.31 \end{proof}
                 
 pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.6}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.55 \end{proof}
+l.31 \end{proof}
                 
 pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.7}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.55 \end{proof}
+l.31 \end{proof}
                 
 pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.8}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.55 \end{proof}
+l.31 \end{proof}
                 
 pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.9}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.55 \end{proof}
+l.31 \end{proof}
                 
 pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.10})
  has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.55 \end{proof}
+l.31 \end{proof}
                 
 pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.11})
  has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.55 \end{proof}
+l.31 \end{proof}
                 
 pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.12})
  has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.55 \end{proof}
+l.31 \end{proof}
                 
 pdfTeX warning (ext4): destination with the same identifier (name{ALG@line.13})
  has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.55 \end{proof}
+l.31 \end{proof}
                 ]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\new@ifnextchar' on input line 57.
+(hyperref)                removing `\new@ifnextchar' on input line 35.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\new@ifnextchar' on input line 63.
+(hyperref)                removing `\new@ifnextchar' on input line 41.
 
 
-Overfull \hbox (5.81113pt too wide) in paragraph at lines 66--67
-[]\T1/LinuxLibertineT-TLF/m/n/10 (-20) The re-cov-ery bar-rier pre-vents newly 
-ar-riv-ing events
- []
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\new@ifnextchar' on input line 49.
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 91--91
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\new@ifnextchar' on input line 55.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\new@ifnextchar' on input line 61.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 89--89
 []|\T1/LinuxLibertineT-TLF/m/n/9 (+20) semantic truth,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 91--91
+Underfull \hbox (badness 10000) in paragraph at lines 89--89
 \T1/LinuxLibertineT-TLF/m/n/9 (+20) social-engineering
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 91--91
+Underfull \hbox (badness 10000) in paragraph at lines 89--89
 []|\T1/LinuxLibertineT-TLF/m/n/9 (+20) retained events,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 91--91
+Underfull \hbox (badness 10000) in paragraph at lines 89--89
 \T1/LinuxLibertineT-TLF/m/n/9 (+20) pinned ver-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 91--91
+Underfull \hbox (badness 10000) in paragraph at lines 89--89
 \T1/LinuxLibertineT-TLF/m/n/9 (+20) sions/randomness,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 91--91
+Underfull \hbox (badness 10000) in paragraph at lines 89--89
 \T1/LinuxLibertineT-TLF/m/n/9 (+20) de-ter-min-is-tic run-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 91--91
+Underfull \hbox (badness 10000) in paragraph at lines 89--89
 []|\T1/LinuxLibertineT-TLF/m/n/9 (+20) discovery of un-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 91--91
+Underfull \hbox (badness 10000) in paragraph at lines 89--89
 []|\T1/LinuxLibertineT-TLF/m/n/9 (+20) clipping, cou-pled
  []
 
 
-Underfull \hbox (badness 7504) in paragraph at lines 91--91
+Underfull \hbox (badness 7504) in paragraph at lines 89--89
 \T1/LinuxLibertineT-TLF/m/n/9 (+20) batches, non-ex-pan-
  []
 
 
-Underfull \hbox (badness 5817) in paragraph at lines 91--91
+Underfull \hbox (badness 5817) in paragraph at lines 89--89
 []|\T1/LinuxLibertineT-TLF/m/n/9 (+20) low ASR, de-tec-tor
  []
 
 
-Underfull \hbox (badness 2478) in paragraph at lines 91--91
+Underfull \hbox (badness 2478) in paragraph at lines 89--89
 []|\T1/LinuxLibertineT-TLF/m/n/9 (+20) barrier and atomic
  []
-
-
-LaTeX Warning: `h' float specifier changed to `ht'.
 
 ) (appendix/additional_experiments.tex (figures/tikz_experimental_setup.tex
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/sc' will be
@@ -2295,13 +2308,7 @@ LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/sc' will be
 
 Class acmart Warning: A possible image without description on input line 9.
 
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-[17.17])
+[16.16])
 
 Class acmart Warning: Some images may lack descriptions.
 (acmart)              ACM is committed to complying with the upcoming US ADA ht
@@ -2324,10 +2331,6 @@ Class acmart Warning: ACM reference format is mandatory
 (acmart)              \settopmatter command..
 
 
-Package balance Warning: You have called \balance in second column
-(balance)                Columns might not be balanced.
-
-
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\se-pdfdoc.
 def
 File: se-pdfdoc.def 2019/11/29 v1.12 stringenc: PDFDocEncoding
@@ -2335,25 +2338,26 @@ File: se-pdfdoc.def 2019/11/29 v1.12 stringenc: PDFDocEncoding
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\se-utf8.de
 f
 File: se-utf8.def 2019/11/29 v1.12 stringenc: UTF-8
-) [18.18] (main_acm.aux)
+) [17.17] (main_acm.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
 
+
 LaTeX Warning: There were undefined references.
 
 Package rerunfilecheck Info: File `main_acm.out' has not changed.
-(rerunfilecheck)             Checksum: 8570BCE1851ADF06ED3905231521CB65;13923.
+(rerunfilecheck)             Checksum: 4EE88C408B881460AEAF65F16BB97216;14009.
  ) 
 Here is how much of TeX's memory you used:
- 47600 strings out of 467871
- 1055651 string characters out of 5417891
- 1597655 words of memory out of 5000000
- 74257 multiletter control sequences out of 15000+600000
- 916418 words of font info for 723 fonts, out of 8000000 for 9000
+ 47645 strings out of 467871
+ 1057491 string characters out of 5417891
+ 1611739 words of memory out of 5000000
+ 74264 multiletter control sequences out of 15000+600000
+ 924439 words of font info for 766 fonts, out of 8000000 for 9000
  1302 hyphenation exceptions out of 8191
- 90i,13n,131p,1711b,1314s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,13n,131p,2013b,1314s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/type1/public/inconsolata
 /Inconsolata-zi4b.pfb><C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/type
 1/public/inconsolata/Inconsolata-zi4r.pfb><C:/Users/Lenovo/AppData/Local/Progra
@@ -2370,14 +2374,15 @@ ppData/Local/Programs/MiKTeX/fonts/type1/public/libertine/LinLibertineTB.pfb><C
 bertineTI.pfb><C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/type1/public
 /libertine/LinLibertineTZ.pfb><C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fo
 nts/type1/public/newtx/NewTXMI.pfb><C:/Users/Lenovo/AppData/Local/Programs/MiKT
-eX/fonts/type1/public/newtx/txexs.pfb><C:/Users/Lenovo/AppData/Local/Programs/M
-iKTeX/fonts/type1/public/newtx/txmiaX.pfb><C:/Users/Lenovo/AppData/Local/Progra
-ms/MiKTeX/fonts/type1/public/txfonts/txsyc.pfb><C:/Users/Lenovo/AppData/Local/P
-rograms/MiKTeX/fonts/type1/public/newtx/txsym.pfb><C:/Users/Lenovo/AppData/Loca
-l/Programs/MiKTeX/fonts/type1/public/newtx/txsys.pfb>
-Output written on main_acm.pdf (18 pages, 836063 bytes).
+eX/fonts/type1/public/newtx/NewTXMI7.pfb><C:/Users/Lenovo/AppData/Local/Program
+s/MiKTeX/fonts/type1/public/newtx/txexs.pfb><C:/Users/Lenovo/AppData/Local/Prog
+rams/MiKTeX/fonts/type1/public/newtx/txmiaX.pfb><C:/Users/Lenovo/AppData/Local/
+Programs/MiKTeX/fonts/type1/public/txfonts/txsyc.pfb><C:/Users/Lenovo/AppData/L
+ocal/Programs/MiKTeX/fonts/type1/public/newtx/txsym.pfb><C:/Users/Lenovo/AppDat
+a/Local/Programs/MiKTeX/fonts/type1/public/newtx/txsys.pfb>
+Output written on main_acm.pdf (17 pages, 837977 bytes).
 PDF statistics:
- 1000 PDF objects out of 1000 (max. 8388607)
- 271 named destinations out of 1000 (max. 500000)
- 165529 words of extra memory for PDF output out of 184870 (max. 10000000)
+ 976 PDF objects out of 1000 (max. 8388607)
+ 249 named destinations out of 1000 (max. 500000)
+ 167561 words of extra memory for PDF output out of 184870 (max. 10000000)
 

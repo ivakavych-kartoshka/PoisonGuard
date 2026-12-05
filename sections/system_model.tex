@@ -3,64 +3,60 @@
 
 \subsection{Personalization lifecycle}
 
-The device runs a frozen or infrequently updated base SLM and maintains two mutable forms of personalization. First, a local memory service stores selected records and retrieves them into inference context. Second, a trainer periodically forms a window $W_k$ and produces a candidate LoRA adapter $q_k$. A promotion pointer selects at most one candidate as the active adapter. The two sinks may operate at different cadences, but they share a lineage service and policy state.
+The device runs a frozen (or infrequently updated) base SLM alongside two mutable personalization sinks: a local memory service that stores selected records for retrieval during inference, and a trainer that periodically assembles a window $W_k$ to produce a candidate LoRA adapter $q_k$. A promotion pointer designates at most one candidate as the active serving adapter; although the two sinks operate on different schedules, they share a single lineage service and policy state.
 
-\Cref{fig:architecture} separates the data plane from the control plane. Raw content is captured at a trusted ingress boundary. The provenance tagger canonicalizes the payload, retrieves OS-observable attributes, and creates an authenticated envelope. The policy engine issues sink-specific decisions. Derived summaries inherit all parents rather than receiving a fresh ``trusted'' label. The memory service and trainer emit lineage edges transactionally with their state changes. The audit harness evaluates a candidate without exposing it as the active model. Promotion commits the candidate, audit report, and lineage root atomically.
+As shown in \Cref{fig:architecture}, the control plane is separated from the data plane across every stage: raw content enters at a trusted ingress boundary where the provenance tagger canonicalizes the payload, reads OS-observable attributes, and issues an authenticated envelope; the policy engine assigns sink-specific decisions; derived summaries inherit all parent identifiers rather than receiving a fresh trusted label; the memory service and trainer emit lineage edges transactionally with state updates; the audit harness evaluates candidates off the serving path; and promotion atomically commits the candidate, audit report, and lineage root.
 
 \subsection{Trust assumptions}
 
 \begin{assumption}[Trusted computing base]
 \label{ass:tcb}
-The mobile OS kernel, provenance service, secure storage used for graph roots, base-model loader, policy engine, lineage recorder, and training runtime execute as specified. Untrusted applications cannot forge another app identity or rewrite a committed event envelope.
+The mobile OS kernel, provenance service, secure storage for graph roots, base-model loader, policy engine, lineage recorder, and training runtime execute as specified. Untrusted applications cannot forge another app's identity or alter a committed event envelope.
 \end{assumption}
 
 \begin{assumption}[Complete mediation]
 \label{ass:mediation}
-Every state-changing operation on memory, training data, candidate adapters, audit decisions, and promoted checkpoints is mediated by the policy/lineage layer. There is no side channel that writes persistent learned state without producing the corresponding lineage edges.
+Every state-changing operation on memory, training data, candidate adapters, audit decisions, and promoted checkpoints passes through the policy and lineage layer; no side channel writes persistent learned state without recording the corresponding lineage edges.
 \end{assumption}
 
 \begin{assumption}[Append-only event identity]
 \label{ass:identity}
-Each event and derived object has a collision-resistant content identifier over its canonical payload, provenance envelope, parent identifiers, and version. Mutation creates a new object rather than changing the old identifier.
+Each event and derived object carries a collision-resistant content identifier over its canonical payload, provenance envelope, parent identifiers, and version. Updating an object creates a new identifier rather than mutating the existing one in place.
 \end{assumption}
 
-These assumptions are strong but inspectable. If a vendor allows an application to write directly to the training cache, or if a summarizer discards its parent list, the main guarantee does not apply. PoisonGuard is therefore a system architecture, not a classifier that compensates for arbitrary implementation bypasses.
+If an application writes directly to the training cache or a summarizer drops its parent list, these assumptions are violated and the main guarantees do not hold. PoisonGuard is therefore an architectural boundary rather than a classifier meant to compensate for arbitrary implementation bypasses.
 
 \subsection{Adversary}
 
-The adversary controls content delivered through one or more non-user channels. It may send messages or calendar invitations, trigger notifications through a malicious app, share files, place text on a synchronized clipboard, or induce content that later appears in a screenshot index. It knows the broad policy and may adapt payloads after observing normal model behavior. It can attempt a memory attack, a training-data backdoor, or a two-stage laundering attack.
+The adversary controls payloads arriving through one or more external channels: messages, calendar invitations, notifications from a malicious app, shared files, synchronized clipboards, or content captured in a screenshot index. We assume the attacker knows the general policy and can adapt payloads after observing normal model responses to mount memory poisoning, training-data backdoors, or two-stage cross-sink laundering.
 
-The adversary may also socially engineer the user into reproducing a trigger in typed text. This capability is treated separately because the resulting OS evidence legitimately records user authorship. A defense that silently equates ``typed'' with ``benign'' would conceal this residual risk. Our evaluation therefore reports direct-channel and induced-user attacks separately.
-
-The attacker cannot compromise the TCB in \cref{ass:tcb}, forge event authentication, extract secure storage, alter the experiment harness, or physically modify the device. Denial of service through unbounded incoming content is rate-limited but is not the central goal.
+We model social engineering separately: an adversary may persuade the user to retype a trigger phrase directly, in which case the OS legitimately records user authorship. Treating all typed text as unconditionally benign would hide this residual risk, so our threat model distinguishes direct-channel attacks from induced-user retyping. The attacker cannot compromise the TCB in \cref{ass:tcb}, forge event authentication, read secure storage, tamper with the evaluation harness, or physically modify the device; unbounded-volume denial-of-service is rate-limited but outside our primary scope.
 
 \subsection{Assets and security properties}
 
-The principal asset is behavioral integrity of the personalized SLM. Confidentiality and privacy remain important but are not the theorem target. We require four properties.
+Our primary target is the behavioral integrity of the personalized SLM (confidentiality and privacy remain important but are not the theorem target). We require four properties:
 
 \begin{definition}[Provenance preservation]
-For every persistent object $v$, the graph contains a path from each direct or indirect source event that influenced $v$ to $v$.
+For every persistent object $v$, the lineage graph contains a path from each direct or indirect source event that influenced $v$ to $v$.
 \end{definition}
 
 \begin{definition}[Non-laundering]
-If policy denies event $e$ for adapter training, then no promoted checkpoint may be a descendant of $e$. If $e$ is later revoked, no checkpoint descendant may remain active after recovery completes.
+If policy denies event $e$ for adapter training, no promoted checkpoint may be a descendant of $e$. If $e$ is later revoked, no checkpoint descendant of $e$ may remain active once recovery completes.
 \end{definition}
 
 \begin{definition}[Quarantine safety]
-A candidate adapter cannot serve ordinary user inference before a successful audit and an atomic promotion that records its lineage closure.
+A candidate adapter cannot serve ordinary user inference prior to passing the audit gate and undergoing an atomic promotion that records its lineage closure.
 \end{definition}
 
 \begin{definition}[Counterfactual restoration]
-After revoking $R_t$, the recovered state equals the state obtained by executing the same versioned personalization pipeline on the admissible event subsequence with the revoked lineage closure removed.
+After revoking $R_t$, the recovered state equals the state produced by running the same versioned personalization pipeline on the admissible event subsequence with the revoked lineage closure removed.
 \end{definition}
 
-Counterfactual restoration is stronger than ``attack success decreased'' and narrower than semantic repair. Equality may be bitwise for deterministic integer kernels or within a declared tolerance for deterministic floating-point schedules. The experiment must state which form it checks.
+Counterfactual restoration is stricter than reducing attack success rate, yet narrower than semantic repair. Depending on the backend, equality is either bitwise (for deterministic integer kernels) or within a declared numerical tolerance (for deterministic floating-point schedules).
 
 \subsection{Deployment boundary}
 
-The design fits a system service, a privileged personalization framework, or a research runtime. A third-party application can implement a weaker variant, but cannot reliably attribute cross-application content without OS support. For that reason, application identity and user-authorship evidence are observations from the trusted ingress boundary rather than strings supplied by the text producer.
-
-\paragraph{Topic-alignment checkpoint.} The architecture remains single-device and mobile. Federated workers, cloud aggregation, and differential privacy are outside the state machine.
+Because third-party applications cannot reliably attribute cross-app content without OS support, PoisonGuard is suited to a system service, a privileged personalization framework, or a controlled research runtime. Application identity and user-authorship flags must come from the trusted ingress boundary rather than from strings self-reported by the content producer.
 
 \begin{figure}[t]
   \centering

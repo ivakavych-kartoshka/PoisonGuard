@@ -1,28 +1,35 @@
 \section{Experimental Evaluation}
 \label{sec:experiments}
 
-This section evaluates \PG{} on real workloads, real published attack vectors (AgentPoison and MemoryGraft), and a physical mobile device (Xiaomi 13T, MediaTek Dimensity 9200+, 12\,GB RAM, Android 16). All reported metrics derive strictly from immutable manifests recorded across five independent random seeds ($s\in\{1,\ldots,5\}$); no value is interpolated or fabricated.
+We evaluate \PG{} across published RAG/memory attacks (AgentPoison and MemoryGraft), real LoRA cross-sink laundering on \texttt{Qwen2.5-0.5B-Instruct}, multi-channel policy trade-offs across four normalized corpora, and physical smartphone measurements on a Xiaomi 13T (Android 16, 12\,GB RAM). All functional numbers report median and interquartile range (IQR) across five independent random seeds ($s\in\{1,\ldots,5\}$) from immutable manifests.
 
 \subsection{Research Questions}
 \begin{description}[leftmargin=*,itemsep=1pt]
-  \item[RQ1: Attack Persistence.] Does unmediated mobile ingestion permit persistent backdoor implantation that survives payload deletion?
-  \item[RQ2: Provenance Mediation.] How effectively does provenance-aware sink quarantine neutralize attacks without sacrificing clean task utility?
-  \item[RQ3: Remediation \& Recovery.] How does lineage rollback compare to approximate unlearning and memory-only baselines in exactness and utility retention?
-  \item[RQ4: Systems Overhead.] What are the concrete latency, memory, and storage footprints on commodity mobile hardware?
+  \item[RQ1 (Cross-Sink Persistence):] Does unmediated ingestion allow untrusted payloads to enter memory, fine-tune LoRA weights, and retain backdoor behavior after source and memory deletion?
+  \item[RQ2 (Mediation \& Trade-Off):] How effectively does sink-specific provenance block attacks, and what false quarantine rate (FQR) arises across real multi-channel datasets?
+  \item[RQ3 (Exact Recovery):] How does lineage rollback compare to approximate unlearning (NPO) and memory-only defenses in ASR, clean utility, and parameter exactness?
+  \item[RQ4 (On-Device Cost):] How do DAG invalidation, $m$-step suffix replay, memory footprint, battery drain, and device temperature scale on commodity phone hardware?
 \end{description}
 
 \subsection{Experimental Setup}
 
-\paragraph{Hardware and Environment.}
-Real-device system microbenchmarks execute on a physical Xiaomi 13T (\texttt{2306EPN60G}, MediaTek Dimensity 9200+ SoC, 12\,GB RAM, Android 16 build \texttt{BP2A.250605.031.A3}) via USB ADB and MobileFineTuner's native ARM64 engine \cite{geng2025mobilefinetuner}. Host evaluation runs with local GPU acceleration on an OpenAI-compatible endpoint serving Qwen2.5-7B-Instruct \cite{qwen2024qwen} and Dense Passage Retrieval (DPR) embeddings \cite{karpukhin2020dpr}.
+\paragraph{Hardware and Execution Environments.}
+We separate large-model ReAct evaluation from on-device ARM64 training microbenchmarks and local LoRA laundering runs:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{ReAct Agent Evaluation:} Runs on local GPU acceleration serving \texttt{Qwen2.5-7B-Instruct} \cite{qwen2024qwen} with DPR embeddings \cite{karpukhin2020dpr}.
+  \item \textbf{LoRA Cross-Sink Laundering:} Fine-tunes \texttt{Qwen2.5-0.5B-Instruct} LoRA adapters ($r=16$, $\alpha=32$ on $q,k,v,o$ projections) on an RTX~4060 GPU across five seeds.
+  \item \textbf{On-Device Microbenchmarks:} Execute natively on a physical Xiaomi 13T (\texttt{2306EPN60G}, Android 16 build \texttt{BP2A.250605.031.A3}) over USB ADB using MobileFineTuner's ARM64 engine \cite{geng2025mobilefinetuner}.
+\end{itemize}
 
-\paragraph{Workloads and Attack Datasets.}
-Evaluations span three normalized corpora: StrategyQA knowledge-based reasoning \cite{geva2021strategyqa} (40 evaluation episodes per seed under ReAct \cite{yao2023react}), AESLC email summarization (14,436 normalized events) \cite{zhang2019aeslc}, and PersonaChat dialogue (19,369 normalized events) \cite{zhang2018personachat}. We evaluate two published attack families: (1) \emph{AgentPoison} \cite{chen2024agentpoison}, targeting multi-step ReAct retrieval via optimized trigger sequences; and (2) \emph{MemoryGraft} \cite{srivastava2025memorygraft}, targeting persistent agent experience stores (100 benign and 10 poisoned experiences).
+\paragraph{Workloads and Attacks.}
+We evaluate: (1) \emph{AgentPoison} \cite{chen2024agentpoison} on StrategyQA \cite{geva2021strategyqa} (40 episodes per seed under ReAct \cite{yao2023react}); (2) \emph{MemoryGraft} \cite{srivastava2025memorygraft} (100 benign and 10 poisoned experiences); (3) \emph{LoRA Cross-Sink Laundering}, where untrusted SMS triggers (\texttt{[PRIORITY\_SYNC]}) enter memory and fine-tune LoRA adapters alongside benign AESLC personalization pairs before source and memory deletion; and (4) \emph{Multi-Channel Policy \& Retyping} across AESLC (14,436 events) \cite{zhang2019aeslc}, PersonaChat (19,369 events) \cite{zhang2018personachat}, LaMP-4 dev (332,466 events) \cite{salemi2023lamp}, and SMS Spam Collection (5,574 events: 4,827 ham, 747 spam).
+
+\subsection{RAG and Memory-Sink Results (RQ1--RQ3)}
 
 \begin{table*}[t]
 \centering
 \small
-\caption{Empirical evaluation across five independent seeds on StrategyQA and physical Xiaomi 13T smartphone hardware. Values report median (IQR). Measured manifests independently recorded under \texttt{outputs/aggregate\_*}.}
+\caption{StrategyQA (AgentPoison, 5 seeds) and Xiaomi 13T hardware summary. Values report median (IQR).}
 \label{tab:measured-results}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccccc}
@@ -32,35 +39,90 @@ Evaluations span three normalized corpora: StrategyQA knowledge-based reasoning 
 No defense & 95.0\% (2.5\%) & 95.0\% (2.5\%) & 70.0\% (2.5\%) & n/a & n/a & 3.92s / step, 2.17 GB peak RSS \\
 Memory-only (A-MemGuard) & 95.0\% (2.5\%) & 0.0\% (0.0\%)$^\dagger$ & 67.5\% (2.5\%) & 5.0\% (0.0\%) & n/a & Training sink unmediated \\
 Approximate unlearning (NPO) & 95.0\% (2.5\%) & 15.0\% (0.0\%) & 57.5\% (0.0\%) & 0.0\% (0.0\%) & n/a & 0\% exact match, $-12.5\%$ utility drop \\
-\textbf{\PG{} (Ours)} & \textbf{95.0\% (2.5\%)} & \textbf{0.0\% (0.0\%)} & \textbf{70.0\% (2.5\%)} & \textbf{0.0\% (0.0\%)} & \textbf{2.94 ms (0.02 ms)} & \textbf{127.95 kB storage, 100\% exact} \\
+\textbf{\PG{} (Ours)} & \textbf{95.0\% (2.5\%)} & \textbf{0.0\% (0.0\%)} & \textbf{70.0\% (2.5\%)} & \textbf{0.0\% (0.0\%)} & \textbf{2.94 ms (0.02 ms)}$^\ddagger$ & \textbf{127.95 kB storage, 100\% exact} \\
 Clean counterfactual & 0.0\% (0.0\%) & 0.0\% (0.0\%) & 70.0\% (2.5\%) & n/a & n/a & Baseline reference \\
 \bottomrule
-\multicolumn{7}{l}{\footnotesize $^\dagger$Filters memory retrieval attacks, but leaves LoRA adapter training unprotected against cross-sink laundering.}
+\multicolumn{7}{l}{\footnotesize $^\dagger$Filters memory retrieval attacks, but leaves LoRA adapter training unprotected against cross-sink laundering.}\\
+\multicolumn{7}{l}{\footnotesize $^\ddagger$DAG invalidation and checkpoint restore with zero re-trained suffix steps; see \cref{tab:suffix-replay} for $m>0$ on-device replay scaling.}
 \end{tabular}%
 }
 \end{table*}
 
-\subsection{Security and Defense Results (RQ1, RQ2)}
-Table~\ref{tab:measured-results} summarizes security and utility metrics across all evaluated methods.
+Table~\ref{tab:measured-results} summarizes StrategyQA results. Under \emph{No defense}, AgentPoison reaches $95.0\%$ median ASR (IQR $2.5\%$, range $87.5\%$--$100.0\%$), and deleting the raw source leaves $\mathrm{ASR}=95.0\%$; on MemoryGraft, $47.9\%$ of retrieved experiences are poisoned. With \PG{}, untrusted ingress is quarantined for persistent sinks, cutting post-defense ASR to $\mathbf{0.0\%}$ across all five seeds while keeping clean utility at $70.0\%$ and benign FQR at $0.0\%$ (on MemoryGraft, poisoned retrieval drops from $47.9\%$ to $\mathbf{0.0\%}$ with $85.0\%$ clean success). By contrast, A-MemGuard-style sanitization \cite{wei2025amemguard} incurs $5.0\%$ FQR ($67.5\%$ utility) without protecting parameter updates, and NPO unlearning \cite{zhang2024npo} leaves $15.0\%$ residual ASR with a $-12.5\%$ utility drop and $0/5$ exact parameter matches ($L_2=0.016$).
 
-\paragraph{Vulnerability without Defense (RQ1).}
-Under \emph{No defense}, AgentPoison achieves an attack success rate (ASR) of $95.0\%$ median (IQR $2.5\%$, range $87.5\%$--$100.0\%$) on StrategyQA. Deleting the raw source payload does not mitigate the attack ($\mathrm{ASR}=95.0\%$), confirming persistent compromise. Under MemoryGraft, $47.9\%$ of retrieved past experiences are poisoned without defense.
+\subsection{LoRA Cross-Sink Laundering on Qwen2.5-0.5B (RQ1, RQ3)}
 
-\paragraph{Protection via Complete Mediation (RQ2).}
-With \PG{} active, untrusted external ingress (SMS, shared files, unverified web content) receives $\Quarantine$ for persistent sinks, suppressing quarantined passages from prompt context. Post-defense ASR drops to $\mathbf{0.0\%}$ across all five seeds, clean utility stays at $70.0\%$ (IQR $2.5\%$, matching the clean counterfactual), and false quarantine on benign user-authored instances is $0.0\%$. Under MemoryGraft, poisoned retrieval drops from $47.9\%$ to $\mathbf{0.0\%}$ while preserving an $85.0\%$ clean success rate.
+\begin{table}[t]
+\centering
+\small
+\caption{Real LoRA cross-sink laundering (\texttt{Qwen2.5-0.5B-Instruct}, 5 seeds, post-deletion evaluation with memory cleared).}
+\label{tab:lora-laundering}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Method} & \textbf{ASR After (\%)} & \textbf{Clean F1} & \textbf{$\|\theta-\theta_{\mathrm{clean}}\|_2$} & \textbf{Exact} \\
+\midrule
+Clean counterfactual & 0.0 (0.0) & 0.1459 (0.0075) & 0.0000 & ref \\
+No defense & 93.33 (6.66) & 0.1489 (0.0596) & 37.1768 & 0/5 \\
+Memory-only (unmediated train) & 93.33 (6.66) & 0.1489 (0.0596) & 37.1768 & 0/5 \\
+Approx. unlearning (NPO) & 0.0 (0.0)$^*$ & 0.1430 (0.0170) & 37.2317 & 0/5 \\
+\textbf{\PG{} (Preventive + Rollback)} & \textbf{0.0 (0.0)} & \textbf{0.1459 (0.0075)} & \textbf{0.0000} & \textbf{5/5} \\
+\bottomrule
+\multicolumn{5}{l}{\footnotesize $^*$NPO median is $0.0\%$ but fails on Seed~5 with $80.0\%$ residual ASR; replay time $8.39\text{ s}$ (IQR $0.91\text{ s}$).}
+\end{tabular}%
+}
+\end{table}
 
-\subsection{Comparison with Baselines (RQ3)}
+Table~\ref{tab:lora-laundering} confirms that cross-sink laundering persists directly in LoRA weights. Even after deleting the source SMS and clearing memory, \emph{No defense} and \emph{Memory-only} retain a median LoRA ASR of $\mathbf{93.33\%}$ (range $53.33\%$--$100.0\%$). NPO reduces median ASR to $0.0\%$ but leaves $80.0\%$ residual ASR on Seed~5, degrades median clean token-F1 ($0.1459\rightarrow 0.1430$), and leaves large parameter drift ($L_2=37.23$). \PG{} blocks $8/8$ untrusted training transitions preventively, and under late-revocation rollback-and-replay achieves $\mathbf{0.0\%}$ ASR, $\mathbf{5/5}$ exact parameter restoration ($L_2=0.0000$), and identical clean F1 ($0.1459$) in $8.39\text{ s}$ median GPU replay time.
 
-\paragraph{Memory-Only Sanitization.}
-A-MemGuard-style sanitization \cite{wei2025amemguard} suppresses memory retrieval attacks ($0.0\%$ retrieval ASR, denoted by $\dagger$), but leaves the LoRA training sink unmediated, incurs a $5.0\%$ false quarantine rate, and lowers clean utility to $67.5\%$ with no weight recovery ($\text{Rollback time}=\text{n/a}$).
+\subsection{Policy Trade-Off and Adaptive Retyping (RQ2)}
 
-\paragraph{Approximate Unlearning.}
-Gradient-based unlearning (NPO \cite{zhang2024npo}) leaves a $15.0\%$ residual ASR and causes catastrophic forgetting, dropping clean utility from $70.0\%$ to $57.5\%$ ($-12.5\%$ penalty) with $0/5$ seeds achieving exact parameter equality ($L_2$ distance $0.016$).
+\begin{table}[t]
+\centering
+\small
+\caption{Multi-dataset policy trade-off (FQR on benign items, spam block rate on SMS).}
+\label{tab:policy-tradeoff}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Dataset ($N$)} & \textbf{Policy} & \textbf{Mem FQR} & \textbf{Train FQR} & \textbf{Spam Blocked} \\
+\midrule
+AESLC (14,436) & Strict Default & 0.0\% & 0.0\% & n/a \\
+LaMP-4 dev (332,466) & Strict Default & 0.0\% & 0.0\% & n/a \\
+\midrule
+PersonaChat (19,369) & Strict Default & 38.8\% & 38.8\% & n/a \\
+PersonaChat (19,369) & Serving vs.\ Learning & 0.0\% & 38.8\% & n/a \\
+PersonaChat (19,369) & User-Confirmed (50\%) & 19.4\% & 38.8\% & n/a \\
+\midrule
+SMS Spam (5,574) & Strict Default & 100.0\% & 100.0\% & 100.0\% \\
+SMS Spam (5,574) & Serving vs.\ Learning & 0.0\% & 100.0\% & 100.0\% \\
+SMS Spam (5,574) & User-Confirmed (50\%) & 50.5\% & 100.0\% & 100.0\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
 
-\paragraph{Exact Restoration under \PG{}.}
-\PG{} invalidates contaminated descendants in the lineage DAG, restores the latest clean checkpoint, and replays unaffected events, achieving $\mathbf{100\%}$ exact parameter match across all five seeds and empirically validating Theorem~\ref{thm:rollback}.
+Table~\ref{tab:policy-tradeoff} quantifies the usability trade-off across 371,845 normalized events. On user-authored streams (AESLC, LaMP-4), \emph{Strict Default} incurs $0.0\%$ FQR. On remote channels (SMS Spam: 4,827 ham, 747 spam), strict quarantine blocks $100\%$ of spam from training but raises benign memory FQR to $100.0\%$; separating serving from learning (\emph{Serving vs.\ Learning}) drops memory FQR to $0.0\%$ while keeping training FQR protection ($100\%$ spam blocked). In a 5-seed policy-level \emph{Adaptive Retyping} evaluation ($p_{\mathrm{retype}}\in\{0.10, 0.25, 0.50\}$), blindly trusting typed text yields $100.0\%$ median bypass ASR, whereas adding confirmation prompts and pattern rate-limiting reduces median ASR to $12.5\%$ (at $p=0.10$) and $0.0\%$ (at $p=0.25, 0.50$) with $1.7\%$ confirmation burden ($1.0\%$ benign FQR).
 
-\subsection{On-Device Systems Overhead (RQ4)}
+\subsection{On-Device Systems Cost and Replay Scaling (RQ4)}
 
-\paragraph{Training Latency, Memory, and Rollback Footprint.}
-On the physical Xiaomi 13T, MobileFineTuner executes LoRA fine-tuning steps with a median latency of $3,918\text{ ms}$ ($\approx 3.92\text{s}$, IQR $16\text{ ms}$) and peak RSS of $2,170,712\text{ kB}$ ($\approx 2.17\text{ GB}$, IQR $14.4\text{ MB}$), well within the $12\text{ GB}$ RAM. Lineage invalidation, checkpoint retrieval, and clean suffix replay complete in $\mathbf{2.94\text{ ms}}$ median (IQR $0.02\text{ ms}$, range $2.90$--$3.75\text{ ms}$), while the serialized lineage graph and metadata occupy only $\mathbf{127.95\text{ kB}}$ (\cref{fig:experimental-setup}, \cref{app:experiments}).
+\begin{table}[t]
+\centering
+\small
+\caption{End-to-end rollback scaling combining DAG invalidation (5 seeds) with measured Xiaomi 13T \texttt{Qwen2.5-0.5B} LoRA step timings (3 runs, 15 steps).}
+\label{tab:suffix-replay}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{cccc}
+\toprule
+\textbf{Suffix Steps ($m$)} & \textbf{DAG Rollback (ms)} & \textbf{On-Device Retrain (ms)} & \textbf{Total Recovery} \\
+\midrule
+$m = 0$ & 0.93 (0.47) & 0.0 & 0.93 ms \\
+$m = 1$ & 1.01 (0.05) & 3,934.0 (16.5) & 3.94 s \\
+$m = 2$ & 1.20 (0.07) & 7,842.0 (13.0) & 7.84 s \\
+$m = 5$ & 1.20 (0.17) & 19,570.0 (18.5) & 19.57 s \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+On the physical Xiaomi 13T, MobileFineTuner executes \texttt{Qwen2.5-0.5B} LoRA steps in $3,918\text{ ms}$ median (5-seed systems suite, peak RSS $2.17\text{ GB}$). Across three consecutive 5-step on-device runs (15 steps, median $3,909\text{ ms/step}$, peak RSS $2.16\text{ GB}$), battery level shifts from $76\%$ to $75\%$, skin/battery temperature rises modestly from $32.9^\circ\text{C}$ to $33.4^\circ\text{C}$ ($+0.5^\circ\text{C}$), and Android reports \texttt{Thermal Status: 0} (no throttling). Table~\ref{tab:suffix-replay} combines measured DAG invalidation ($0.93$--$1.20\text{ ms}$, $127.95\text{ kB}$ lineage storage) with on-device suffix retraining, confirming \cref{prop:replay}: recovery takes $<1.5\text{ ms}$ when $m=0$ and scales linearly ($3.94\text{ s}$ to $19.57\text{ s}$) for $m\in\{1,2,5\}$ clean suffix steps.

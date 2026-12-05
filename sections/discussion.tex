@@ -2,14 +2,14 @@
 \label{sec:discussion}
 
 \paragraph{Causal Lineage versus Content Detection.}
-Logging content at ingestion fails if selectors strip provenance when assembling training text. In \PG{}, each training window is a lineage vertex retaining source closures so derived weights cannot obscure origin. Quarantine limits pre-detection exposure, whereas lineage rollback provides deterministic remediation; raw deletion, memory suppression, and weight rollback remain distinct.
+Logging content at ingestion fails if data selectors strip provenance when assembling training text. In \PG{}, each training window is a lineage vertex that retains its source closures, ensuring derived weights cannot obscure origin. Quarantine limits exposure before detection, while lineage rollback provides deterministic remediation afterward; raw deletion, memory suppression, and weight rollback remain distinct operations.
 
 \paragraph{Deployment and Migration.}
-Vendor base-model updates create new lineage roots, requiring clean replay or separate versioning. The lineage service minimizes metadata, pseudonymizes sender IDs, and encrypts payload references at the device boundary.
+Vendor base-model upgrades introduce new lineage roots, requiring either clean suffix replay or separate branch versioning. To limit privacy exposure, the lineage service minimizes stored metadata, pseudonymizes sender IDs, and encrypts payload references at the device boundary.
 
 \paragraph{Limitations and Adversarial Boundaries.}
 \label{sec:limitations}
-\textbf{TCB Boundaries:} A compromised Android kernel or native runtime breaks complete mediation.
-\textbf{Determinism:} Nondeterministic GPU/NPU reductions or mandatory payload destruction prevent bit-exact reconstruction, falling back to historical checkpoint reset.
-\textbf{Human Engineering:} Provenance verifies channels, not intent; user-retyped triggers bypass untrusted-origin denial.
-\textbf{Auditor Incompleteness:} Pre-promotion audits probabilistic risk, whereas lineage enables deterministic cleanup post-discovery.
+\textbf{TCB Boundaries:} A compromised Android kernel or training runtime defeats complete mediation.
+\textbf{Determinism:} Nondeterministic GPU/NPU reductions or mandatory payload deletion prevent bit-exact reconstruction, requiring fallback to an older clean checkpoint.
+\textbf{Human Engineering:} Provenance verifies channels rather than user intent, so user-retyped triggers bypass untrusted-origin denial.
+\textbf{Auditor Incompleteness:} Pre-promotion audits offer probabilistic risk reduction, whereas lineage enables deterministic cleanup once a poison is identified.

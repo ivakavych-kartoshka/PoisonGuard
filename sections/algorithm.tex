@@ -1,29 +1,22 @@
 \section{Algorithms and Implementation Blueprint}
 \label{sec:algorithms}
 
-This section describes the operational realization of \PG{}'s dual-sink lifecycle. Complete formal pseudocode listings for admission, auditing, and rollback appear in \cref{app:algorithms}.
+This section outlines the operational realization of \PG{}'s dual-sink lifecycle; full pseudocode listings for admission, auditing, and rollback appear in \cref{app:algorithms}.
 
 \subsection{Admission, Auditing, and Promotion Protocol}
 
 Ingress handling and model promotion proceed through four coordinated stages (\cref{alg:admission}):
 \begin{enumerate}[leftmargin=*,itemsep=0pt,topsep=2pt,parsep=0pt]
-  \item \textbf{Provenance Binding and Ingress Decision:} When a raw item $x$ arrives with OS context $o$, the runtime creates an immutable event $e$ and queries policy $\pi(e)$. If $d_{\mathsf{mem}}=\Allow$, memory record $m$ is created and linked ($e\rightarrow m$). If $d_{\mathsf{mem}}=\Quarantine$, it is stored in isolated non-retrievable storage.
-  \item \textbf{Window Closure Assembly:} When training triggers, candidate window $W_k$ is formed strictly from eligible events and their source closures.
-  \item \textbf{Three-Signal Candidate Audit:} Candidate update $q_k$ is trained in an isolated namespace and evaluated across three independent checks: (i) lineage completeness and absence of denied parents; (ii) behavioral degradation on held-out safety probes; and (iii) parameter displacement and spectral norm bounds.
-  \item \textbf{Atomic Compare-and-Swap Promotion:} If audit passes and the policy epoch remains unchanged, the lineage edges are durably committed and the active checkpoint pointer is updated atomically.
+  \item \textbf{Provenance Binding and Ingress Decision:} When raw item $x$ arrives with OS context $o$, the runtime creates an immutable event $e$ and evaluates $\pi(e)$. If $d_{\mathsf{mem}}=\Allow$, memory record $m$ is created and linked ($e\rightarrow m$); if $d_{\mathsf{mem}}=\Quarantine$, it is placed in non-retrievable quarantine.
+  \item \textbf{Window Closure Assembly:} When training triggers, candidate window $W_k$ is assembled strictly from eligible events and their source closures.
+  \item \textbf{Three-Signal Candidate Audit:} Candidate update $q_k$ trains in an isolated namespace and passes three independent checks: (i) lineage completeness and absence of denied parents; (ii) behavioral stability on held-out safety probes; and (iii) parameter displacement and spectral norm bounds.
+  \item \textbf{Atomic Compare-and-Swap Promotion:} If all checks pass and the policy epoch remains current, lineage edges commit durably and the active checkpoint pointer updates atomically.
 \end{enumerate}
 
 \subsection{Lineage Rollback-and-Replay Procedure}
 
-When previously admitted events $R$ are identified as malicious and revoked (\cref{alg:rollback}):
-\begin{enumerate}[leftmargin=*,itemsep=0pt,topsep=2pt,parsep=0pt]
-  \item \textbf{Recovery Barrier:} The runtime acquires an exclusive barrier, queueing new ingress events to ensure linearizability (Theorem~\ref{thm:linearizable}).
-  \item \textbf{Descendant Invalidation:} The lineage graph traverses causal edges from $R$ via $\operatorname{Desc}_{\Graph}(R)$ in $O(|V_D|+|E_D|)$ time, marking affected memory records and checkpoint nodes invalid.
-  \item \textbf{Frontier Identification:} The latest retained checkpoint $c_j$ whose ancestral closure is disjoint from $\operatorname{Desc}_{\Graph}(R)$ is selected.
-  \item \textbf{Deterministic Suffix Replay:} Unaffected clean events $E'$ occurring after $c_j$ are replayed in original logical order under the pinned environment.
-  \item \textbf{Atomic Installation and Certification:} The recovered adapter is atomically installed, and a tamper-evident recovery certificate is emitted.
-\end{enumerate}
+When previously admitted events $R$ are revoked (\cref{alg:rollback}), recovery executes in five steps: (1) acquire an exclusive recovery barrier that queues new arrivals to preserve linearizability (Theorem~\ref{thm:linearizable}); (2) traverse $\operatorname{Desc}_{\Graph}(R)$ in $O(|V_D|+|E_D|)$ time to invalidate affected memories and checkpoints; (3) select the newest retained checkpoint $c_j$ whose ancestry is disjoint from $\operatorname{Desc}_{\Graph}(R)$; (4) replay unaffected clean events $E'$ after $c_j$ in logical order under the pinned environment; and (5) atomically install the recovered adapter alongside a tamper-evident recovery certificate.
 
 \subsection{Complexity and Safe Degradation}
 
-Ingestion performs constant-sized metadata capture plus content hashing ($O(|x|)$). Descendant invalidation is linear in the affected subgraph size ($O(|V_D|+|E_D|)$). Suffix replay executes only the unaffected clean windows, avoiding full model retraining from scratch. If determinism records or replay payloads are unavailable, \PG{} safely degrades by issuing an explicit certificate downgrade and falling back to a clean historical checkpoint.
+Ingestion costs $O(|x|)$ for metadata capture and hashing, descendant invalidation costs $O(|V_D|+|E_D|)$, and suffix replay re-executes only unaffected clean windows rather than retraining from scratch. If determinism records or replay payloads are missing, \PG{} downgrades the recovery certificate explicitly and falls back to a clean historical checkpoint.
