@@ -52,22 +52,16 @@
 
 \subsection{Complexity}
 
-Ingestion performs constant-sized metadata capture plus content hashing, $O(|x|)$. With bounded parent degree, appending a vertex is amortized $O(1)$. Descendant invalidation is $O(|V_D|+|E_D|)$ in the affected subgraph. Selecting a rollback frontier is linear in active checkpoint ancestry, or logarithmic with interval indexes followed by closure verification. Replay cost is the actual cost of re-running affected memory transforms and training windows; it cannot be reduced to graph traversal time.
-
-The behavioral audit cost is $O(P\,C_f)$ for $P$ probes and per-probe inference cost $C_f$. Per-layer norm auditing is linear in adapter size. Exact per-example gradients can dominate phone training; an implementation should use microbatches, sketches, or selective audits and report their sensitivity rather than imply that server-scale detection is free.
+Ingestion runs in $O(|x|)$ for metadata capture and hashing, while bounded-degree vertex insertion is amortized $O(1)$. Descendant invalidation costs $O(|V_D|+|E_D|)$ in the affected subgraph, and selecting the rollback frontier is linear in active checkpoint ancestry (or logarithmic with interval indexing plus closure verification). Overall recovery time is therefore dominated by re-executing affected memory transforms and training windows rather than graph traversal. For auditing, behavioral checks scale as $O(P\,C_f)$ across $P$ probes of inference cost $C_f$, and norm checks scale linearly with adapter size; because exact per-example gradients are expensive on phones, implementations should use microbatches, sketches, or selective audits and report their sensitivity.
 
 \subsection{Android-oriented implementation}
 
-A research prototype can split the design into four privileged services: ingress adapters; a policy/lineage daemon backed by SQLite or an append-only log; a memory provider; and a trainer using a phone-native framework. Jobs should use the platform scheduler, require charging for expensive replay by default, and checkpoint before background time limits. The NPU/GPU backend and thermal state are part of the measurement record.
-
-For events that Android does not expose uniformly (notably RCS implementation details and screenshot indexes), the prototype must document whether it uses a system image, accessibility/testing shim, or synthetic replay. A laboratory harness must not be described as a stock-app integration.
+A mobile prototype can separate responsibilities across four privileged services: (1) ingress adapters, (2) a policy/lineage daemon backed by SQLite or an append-only log, (3) a memory provider, and (4) an on-device trainer. Expensive replay jobs should be scheduled via platform job APIs (defaulting to charging) and checkpointed before background execution limits expire, with NPU/GPU backend and thermal state recorded in every measurement. Where Android APIs do not expose channels uniformly (e.g., RCS internals or screenshot indexes), the prototype must explicitly document whether it uses a custom system image, an accessibility/testing shim, or synthetic replay rather than claiming stock-app integration.
 
 \subsection{Recovery certificate}
 
-Each recovery produces a certificate containing revoked roots, invalidated object counts, restored checkpoint hash, replay interval, environment hashes, completion status, and post-recovery probe digest. This certificate is not a proof that the detector identified every poison. It is evidence that, for the identified set, the prescribed causal cleanup executed under a recorded environment.
+Each rollback emits a certificate logging the revoked roots, invalidated object counts, restored checkpoint hash, replay interval, environment hashes, completion status, and post-recovery probe digest. This certificate verifies that causal cleanup ran under the recorded environment for the identified revocation set; it does not prove that the detector caught every possible poison.
 
 \subsection{Safe degradation}
 
-If replay data are missing, a version cannot be loaded, or deterministic execution cannot be reproduced, PoisonGuard refuses to label the operation exact. Deployment options are to fall back to an older independently clean checkpoint, reset the adapter while preserving separately reviewed memory, or run approximate unlearning with an explicit weaker status. The UI and logs distinguish these outcomes.
-
-\paragraph{Topic-alignment checkpoint.} Both named algorithms implement the original PoisonGuard idea; neither substitutes a new aggregation or incentive mechanism.
+When replay payloads are missing, a prior version cannot be loaded, or deterministic execution fails, PoisonGuard refuses to mark recovery as exact. Instead, it falls back to an older independently clean checkpoint, resets the adapter while keeping reviewed memory, or applies approximate unlearning labeled explicitly with a weaker status in both logs and UI.

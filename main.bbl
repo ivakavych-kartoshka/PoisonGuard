@@ -328,6 +328,16 @@ Z.~Sun, H.~Yu, X.~Song, R.~Liu, Y.~Yang, D.~Zhou,
   {BERT} for resource-limited devices}, in: Proceedings of ACL, 2020.
 \newline\urlprefix\url{https://arxiv.org/abs/2004.02984}
 
+\bibitem{qwen2024qwen}
+{Qwen Team}, \href{https://arxiv.org/abs/2412.15115}{{Qwen2.5} technical
+  report}, arXiv preprint arXiv:2412.15115 (2024).
+\newline\urlprefix\url{https://arxiv.org/abs/2412.15115}
+
+\bibitem{gemma2025gemma}
+{Gemma Team}, \href{https://arxiv.org/abs/2503.19786}{{Gemma 3} technical
+  report}, arXiv preprint arXiv:2503.19786 (2025).
+\newline\urlprefix\url{https://arxiv.org/abs/2503.19786}
+
 \bibitem{wang2025xpert}
 H.~Wang, B.~Yang, X.~Yin, W.~Gao, \href{https://arxiv.org/abs/2504.13938}{Never
   start from scratch: Expediting on-device {LLM} personalization via
@@ -353,16 +363,6 @@ R.~Zhang, J.~Tetreault, \href{https://aclanthology.org/P19-1043/}{This email
   in: Proceedings of ACL, 2019.
 \newline\urlprefix\url{https://aclanthology.org/P19-1043/}
 
-\bibitem{qwen2024qwen}
-{Qwen Team}, \href{https://arxiv.org/abs/2412.15115}{{Qwen2.5} technical
-  report}, arXiv preprint arXiv:2412.15115 (2024).
-\newline\urlprefix\url{https://arxiv.org/abs/2412.15115}
-
-\bibitem{gemma2025gemma}
-{Gemma Team}, \href{https://arxiv.org/abs/2503.19786}{{Gemma 3} technical
-  report}, arXiv preprint arXiv:2503.19786 (2025).
-\newline\urlprefix\url{https://arxiv.org/abs/2503.19786}
-
 \bibitem{bourtoule2021machineunlearning}
 L.~Bourtoule, V.~Chandrasekaran, C.~A. Choquette-Choo, H.~Jia, A.~Travers,
   B.~Zhang, D.~Lie, N.~Papernot,
@@ -377,12 +377,6 @@ C.~Guo, T.~Goldstein, A.~Hannun, L.~van~der Maaten,
   Machine Learning, 2020.
 \newline\urlprefix\url{https://arxiv.org/abs/1911.03030}
 
-\bibitem{goel2022adversarialunlearning}
-S.~Goel, A.~Prabhu, A.~Sanyal, S.-N. Lim, P.~Torr, P.~Kumaraguru,
-  \href{https://arxiv.org/abs/2201.06640}{Towards adversarial evaluations for
-  inexact machine unlearning}, arXiv preprint arXiv:2201.06640 (2022).
-\newline\urlprefix\url{https://arxiv.org/abs/2201.06640}
-
 \bibitem{eldan2023harry}
 R.~Eldan, M.~Russinovich, \href{https://arxiv.org/abs/2310.02238}{Who's {Harry
   Potter}? approximate unlearning in {LLM}s}, arXiv preprint arXiv:2310.02238
@@ -395,6 +389,12 @@ R.~Zhang, L.~Lin, Y.~Bai, S.~Mei,
   From catastrophic collapse to effective unlearning}, arXiv preprint
   arXiv:2404.05868 (2024).
 \newline\urlprefix\url{https://arxiv.org/abs/2404.05868}
+
+\bibitem{goel2022adversarialunlearning}
+S.~Goel, A.~Prabhu, A.~Sanyal, S.-N. Lim, P.~Torr, P.~Kumaraguru,
+  \href{https://arxiv.org/abs/2201.06640}{Towards adversarial evaluations for
+  inexact machine unlearning}, arXiv preprint arXiv:2201.06640 (2022).
+\newline\urlprefix\url{https://arxiv.org/abs/2201.06640}
 
 \bibitem{mcmahan2017fedavg}
 H.~B. McMahan, E.~Moore, D.~Ramage, S.~Hampson, B.~A. y~Arcas,

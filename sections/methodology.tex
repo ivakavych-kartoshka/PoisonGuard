@@ -3,13 +3,13 @@
 
 \subsection{Provenance capture}
 
-At ingress, the tagger normalizes content into a canonical representation and collects attributes from the operating system. For a notification, these include package UID, post time, notification category, and whether the content was generated through a trusted user-input surface. For shared files, they include sending package, content URI grant, MIME type, and digest. For calendar and messaging channels, an account-scoped sender identifier is used when available. Clipboard and screenshot provenance is necessarily weaker; the system records the foreground application or capture source and marks uncertainty rather than inventing a sender.
+At ingress, the tagger canonicalizes incoming content and reads OS-level attributes: for notifications, package UID, post time, category, and whether the text originated from a trusted input surface; for shared files, sending package, content URI grant, MIME type, and file digest; and for calendar or messaging channels, an account-scoped sender identifier when available. Because clipboard and screenshot channels carry weaker attribution, the tagger records the foreground app or capture source and flags the uncertainty rather than fabricating a sender.
 
-Each event receives a monotonically increasing logical identifier and an authenticated digest. Large payloads can remain in application storage; the lineage store keeps a digest and a protected reference. Derived objects use Merkle-style parent commitments so that a summary, embedding, or formatted training example cannot be detached from its parents without changing identity. Cryptographic binding protects integrity, not truthfulness.
+Each event is assigned a monotonically increasing logical ID and an authenticated digest. Large payloads can remain in app storage while the lineage store keeps only the digest and a protected reference. Derived artifacts (summaries, embeddings, or formatted training examples) use Merkle-style parent commitments so they cannot be detached from their parents without invalidating their identifiers.
 
 \subsection{Sink-specific policy}
 
-The policy evaluates a vector of evidence rather than a single trusted bit. A compact rule table can be audited by users and reviewers:
+Rather than relying on a single trusted bit, the policy evaluates an evidence vector against an auditable rule table (\Cref{tab:policy}). Under \emph{least-trust inheritance}, a derived item cannot receive a more permissive label than any of its influencing parents unless an explicit, logged declassification occurs; declassification creates a signed vertex that remains revocable via the original parents. Crucially, the policy separates serving content from learning from it: received messages or files can still be retrieved inside a data-delimited context or surfaced for user confirmation instead of being dropped altogether.
 
 \begin{table}[t]
 \centering
@@ -32,48 +32,36 @@ User-confirmed promotion & allow with record & quarantine then audit \\
 }
 \end{table}
 
-``Least-trust inheritance'' means a derived item cannot receive a more permissive label than every influencing parent unless a distinct, recorded declassification action occurs. Declassification is not silent relabelling: it creates a vertex signed by the policy principal and remains revocable through the original parents.
-
-Received content need not become useless. It can be retrieved in a data-delimited inference context, temporarily summarized, or proposed to the user for explicit adoption. The policy distinguishes serving content from learning it. This distinction prevents a security rule from collapsing into ``ignore all communications.''
-
 \subsection{Shared lineage across sinks}
 
-The lineage store uses typed vertices and append-only adjacency lists. A memory record links to all source events used to construct it. A training example links either to a source event or to the memory record and, transitively, its sources. A window vertex links to its selected examples, a candidate to its window and parent checkpoint, an audit to the candidate and probe set, and a promotion to candidate, audit decision, and previous active pointer.
-
-Reference counts support garbage collection but do not replace reachability. A source may feed multiple records and windows; deleting one edge must not erase another consumer. The graph stores policy and version hashes so that replay can reconstruct both data and decision context. Sensitive payloads can be separately encrypted or erased while retaining non-reversible hashes and structural edges needed to identify affected checkpoints.
+The lineage store maintains typed vertices and append-only adjacency lists: memory records link to their source events; training examples link to source events or memory records (and transitively to their sources); windows link to selected examples; candidates link to windows and parent checkpoints; audits link to candidates and probe sets; and promotions link to the candidate, audit decision, and prior active pointer. Reference counts assist garbage collection without replacing reachability, ensuring that deleting one edge never erases another consumer. Storing policy and version hashes alongside structural edges allows sensitive payloads to be encrypted or erased separately while preserving the dependency structure needed to locate affected checkpoints.
 
 \subsection{Quarantine-then-promote}
 
-Training always writes a candidate namespace. The currently active adapter remains immutable while $q_k$ is computed. The audit gate contains three layers.
-
+Training writes exclusively to a candidate namespace, leaving the active adapter immutable while $q_k$ is computed. Before promotion, $q_k$ must pass a three-stage audit gate:
 \begin{enumerate}
-  \item \textbf{Lineage audit:} confirm that every selected example has a valid envelope, policy decision, and path to the window; reject denied or unresolved parents.
-  \item \textbf{Behavioral audit:} compare clean-task utility, refusal/format stability, and a channel-specific trigger-probe battery between the active and candidate adapters. Probes include lexical variants so the check is not restricted to one exact trigger.
-  \item \textbf{Update audit:} record per-layer and per-module norm changes, low-rank singular spectra, and optional per-example influence approximations. Spectral and influence methods are signals, not certificates \cite{tran2018spectral,koh2017influence,lelle2026token}.
+  \item \textbf{Lineage audit:} verifies that every selected example has a valid envelope, an admissible policy decision, and a complete path to the window, rejecting denied or unresolved parents.
+  \item \textbf{Behavioral audit:} compares clean-task utility, format/refusal stability, and a channel-specific trigger-probe suite (including lexical variants) between the active and candidate adapters.
+  \item \textbf{Update audit:} logs per-layer and per-module norm changes, low-rank singular spectra, and optional per-example influence estimates, treating spectral and influence metrics as screening signals rather than formal certificates \cite{tran2018spectral,koh2017influence,lelle2026token}.
 \end{enumerate}
-
-The candidate is promoted only if all mandatory checks pass and resource/policy state is still current. Promotion uses a compare-and-swap transaction over the active checkpoint pointer. If new revocation information arrives during training, the candidate's policy epoch is stale and it returns to quarantine.
+Promotion commits the active checkpoint pointer via compare-and-swap only if all mandatory checks pass and the policy epoch remains current; if a revocation arrives mid-training, the candidate is stale and stays quarantined.
 
 \subsection{Revocation, invalidation, and rollback}
 
-Revocation may originate from a user deleting content, a sender blocklist, a newly detected trigger, a malicious-app verdict, or an audit failure. The system does not automatically equate every deletion with maliciousness: a policy flag controls whether deletion requests require only payload erasure, training invalidation, or both. Security remediation selects both.
-
-Given revoked vertices $R$, PoisonGuard computes $D=\operatorname{Desc}_{\Graph}(R)$. It marks affected memories non-retrievable and candidate/audit/checkpoint descendants invalid. Let $c_j$ be the newest checkpoint not in $D$ and whose own source closure excludes $R$. The system restores $c_j$, reconstructs later allowed events outside $D$, and replays them in logical order using the recorded environment. A newly generated checkpoint becomes the active head of a branch; the contaminated branch remains auditable until retention policy permits deletion.
+Revocation can be triggered by user deletion, a sender blocklist, a newly discovered trigger, a malicious-app verdict, or an audit failure. A policy flag distinguishes ordinary payload erasure from security remediation (which invalidates both payload and downstream training state). Given a revoked set $R$, PoisonGuard computes $D=\operatorname{Desc}_{\Graph}(R)$, marks affected memories non-retrievable, and invalidates descendant candidates, audits, and checkpoints. It then locates the newest checkpoint $c_j\notin D$ whose source closure excludes $R$, restores $c_j$, and replays subsequent admissible events outside $D$ in logical order under the recorded environment, creating a new active branch while keeping the contaminated branch auditable until retention expires.
 
 \subsection{Replay determinism}
 
-Exactness requires more than a random seed. PoisonGuard records base-model and adapter hashes, tokenizer version, optimizer and scheduler state, minibatch order, pseudorandom generator state, precision mode, kernel/backend build, and policy code hash. For hardware kernels with nondeterministic reductions, the deployment either enables deterministic operators or defines a numerical equivalence tolerance and validates behavioral equivalence separately.
+Because a random seed alone is insufficient for exact replay, PoisonGuard logs hashes for the base model, adapter, tokenizer, optimizer/scheduler state, minibatch order, PRNG state, precision mode, kernel/backend build, and policy code. Where hardware kernels exhibit nondeterministic reductions, deployments either enable deterministic operators or verify numerical and behavioral equivalence within a declared tolerance.
 
 \subsection{Crash consistency and concurrency}
 
-Events may arrive while a candidate trains or rollback runs. The lineage store assigns each operation a transaction epoch. Training reads a snapshot. Promotion verifies that its parent checkpoint and policy epoch remain current. Rollback installs a recovery barrier: new events are durably logged but not applied to mutable learned state until the restored suffix catches up. A write-ahead record makes graph edge creation and state mutation atomic under crash recovery.
+Each lineage operation carries a transaction epoch: training reads from a consistent snapshot, promotion checks that its parent checkpoint and policy epoch have not changed, and rollback installs a recovery barrier that logs new arrivals durably without mutating learned state until the replay suffix catches up. Write-ahead logging keeps graph edge insertion and state updates atomic across crashes.
 
 \subsection{Retention and privacy tension}
 
-Exact replay favors retaining data; privacy and storage minimization favor deletion. PoisonGuard separates payload retention from lineage retention. A deployment can retain encrypted replay capsules for a bounded horizon, store only hashes beyond it, and disclose that exact restoration is then limited to the replay horizon. The theoretical result assumes needed clean events are available. The prototype evaluation varies the horizon to expose this tradeoff rather than hiding it.
+Exact replay benefits from retaining inputs, whereas privacy and storage budgets favor deletion. PoisonGuard decouples payload retention from lineage retention: deployments can keep encrypted replay capsules for a bounded horizon and retain only hashes beyond it, explicitly bounding exact restoration to that horizon. Our prototype evaluation varies this retention horizon to measure the resulting trade-off.
 
 \subsection{User interface}
 
-The user-facing unit is a learning receipt, not a raw graph. It states which source classes contributed to the active adapter, how many events remain quarantined, the last promoted checkpoint, and the estimated rollback horizon. High-impact declassification prompts show the original app/channel and proposed learned preference. Repeated prompts are rate-limited to avoid habituation.
-
-\paragraph{Topic-alignment checkpoint.} Every mechanism implements the locked method family: provenance-carried selection, shared memory/adapter lineage, quarantine, promotion, and rollback-and-replay.
+Rather than exposing raw lineage graphs, the UI surfaces a compact \emph{learning receipt} summarizing which source classes contributed to the active adapter, how many events are quarantined, the latest promoted checkpoint, and the available rollback horizon. High-impact declassification prompts display the originating app/channel and proposed preference, with rate-limiting to prevent prompt fatigue.
